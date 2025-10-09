@@ -15,9 +15,9 @@
 #' @param pY1_T0_S1 Input value. The probability P(Y=1|T=0,I_S=1). Must be
 #'   between 0 and 1.
 #' @param pT1_S1 Input value. The probability P(T=1|I_S=1). Must be
-#'   between 0 and 1. 
+#'   between 0 and 1. Only needed for the causal estimands in the subpopulation.
 #' @param pT0_S1 Input value. The probability P(T=1|I_S=1). Must be
-#'   between 0 and 1. 
+#'   between 0 and 1. Only needed for the causal estimands in the subpopulation.
 #' @param pS1_T1 Input value. The probability P(I_S=1|T=1). Must be
 #'   between 0 and 1. Can be set to 0 if the value is unknown. Only needed
 #'   for the causal estimands in the total population.
@@ -49,15 +49,13 @@
 #' @examples
 #' # Example for relative risk in the total population.
 #' sharpbound(whichEst = "RR_tot", pY1_T1_S1 = 0.05, pY1_T0_S1 = 0.01,
-#'  pT1_S1 = 0.2, pT0_S1 = 0.1, pS1_T1 = 0.8, pS1_T0 = 0.9,
-#'  RR_UY_T1 = 2, RR_UY_T0 = 2, RR_SU_11 = 1.7, RR_SU_00 = 1.5,
-#'  RR_SU_10 = 1.7, RR_SU_01 = 1.5)
+#'  pS1_T1 = 0.8, pS1_T0 = 0.9, RR_UY_T1 = 2, RR_UY_T0 = 2, RR_SU_11 = 1.7, 
+#'  RR_SU_00 = 1.5, RR_SU_10 = 1.7, RR_SU_01 = 1.5)
 #'
 #' # Example for risk difference in the total population.
 #' sharpbound(whichEst = "RD_tot", pY1_T1_S1 = 0.05, pY1_T0_S1 = 0.01,
-#'  pT1_S1 = 0.2, pT0_S1 = 0.1, pS1_T1 = 0.8, pS1_T0 = 0.9,
-#'  RR_UY_T1 = 2, RR_UY_T0 = 2, RR_SU_11 = 1.7, RR_SU_00 = 1.5,
-#'  RR_SU_10 = 1.7, RR_SU_01 = 1.5)
+#'  pS1_T1 = 0.8, pS1_T0 = 0.9, RR_UY_T1 = 2, RR_UY_T0 = 2, RR_SU_11 = 1.7, 
+#'  RR_SU_00 = 1.5, RR_SU_10 = 1.7, RR_SU_01 = 1.5)
 #'
 #' # Example for relative risk in the subpopulation.
 #' sharpbound(whichEst = "RR_sub", pY1_T1_S1 = 0.05, pY1_T0_S1 = 0.01,
@@ -65,7 +63,7 @@
 #'
 #' # Example for risk difference in the subpopulation.
 #' sharpbound(whichEst = "RD_sub", pY1_T1_S1 = 0.05, pY1_T0_S1 = 0.01,
-#'  pT1_S1 = 0.2, pT0_S1 = 0.1 RR_UY_S1 = 2.71, RR_TU_1 = 2.33, RR_TU_0 = 2.33)
+#'  pT1_S1 = 0.2, pT0_S1 = 0.1, RR_UY_S1 = 2.71, RR_TU_1 = 2.33, RR_TU_0 = 2.33)
 #'  
 #'
 #' @references  Zetterstrom S, Sjölander A, Waernbaum I. "Investigations of sharp bounds 
@@ -84,8 +82,22 @@ sharpbound <- function(whichEst, pY1_T1_S1, pY1_T0_S1, pT1_S1 = NULL,
     stop('The estimand must be "RR_tot", "RD_tot", "RR_sub" or "RD_sub".')
   
   # Check if the probabilities are valid.
-  if((pY1_T1_S1 < 0 | pY1_T1_S1 > 1 | pY1_T0_S1 < 0 | pY1_T0_S1 > 1 | pT1_S1 > 1 | pT0_S1 > 1 | pT1_S1 < 0 | pT0_S1 < 0 | pS1_T1 > 1 | pS1_T0 > 1 | pS1_T1 < 0 | pS1_T0 < 0))
-    stop("P(Y=1|T=1,I_S=1), P(Y=1|T=0,I_S=1), P(T=1|I_S=1), P(T=0|I_S=1), P(I_S=1|T=1), and P(I_S=1|T=0) cannot be smaller than 0 or larger than 1.")
+  if((pY1_T1_S1 < 0 | pY1_T1_S1 > 1 | pY1_T0_S1 < 0 | pY1_T0_S1 > 1))
+    stop("P(Y=1|T=1,I_S=1) and P(Y=1|T=0,I_S=1) cannot be smaller than 0 or larger than 1.")
+  
+  # Check if the probabilities are valid.
+  if(!is.null(pT1_S1) & !is.null(pT0_S1))
+  {
+    if((pT1_S1 > 1 | pT0_S1 > 1 | pT1_S1 < 0 | pT0_S1 < 0))
+      stop("P(T=1|I_S=1) and P(T=0|I_S=1) cannot be smaller than 0 or larger than 1 (if not set to NULL).") 
+  }
+  
+  # Check if the probabilities are valid.
+  if(!is.null(pS1_T1) & !is.null(pS1_T0))
+  {
+    if((pS1_T1 > 1 | pS1_T0 > 1 | pS1_T1 < 0 | pS1_T0 < 0))
+      stop("P(I_S=1|T=1) and P(I_S=1|T=0) cannot be smaller than 0 or larger than 1 (if not set to NULL).") 
+  }
   
   # The observational estimands.
   RRobs = pY1_T1_S1 / pY1_T0_S1

@@ -40,7 +40,7 @@ difference in the subpopulation. If a value is given to \code{pT1_S1} and
 \code{pT0_S1}, the alternative bound is used. If they are set to \code{NULL},
 the original SV bound will be used.}
 
-\item{pT0_S1}{Input value. The probability P(T=1|I_S=1). Must be
+\item{pT0_S1}{Input value. The probability P(T=0|I_S=1). Must be
 between 0 and 1. Only used for the alternative SV bound for the risk
 difference in the subpopulation. If a value is given to \code{pT1_S1} and
 \code{pT0_S1}, the alternative bound is used. If they are set to \code{NULL},
@@ -80,9 +80,7 @@ A list containing the Smith and VanderWeele lower and upper bounds.
 \code{SVbound()} returns a list with the SV bound. All sensitivity parameters for
 the population of interest must be set to numbers, and the rest can be left
 as \code{NULL}. The sensitivity parameters can be inserted directly or as output
-from \code{sensitivityparametersM()}. If the causal estimand is expected to be
-larger than the observational estimand, the recoding of the treatment has to
-be done manually.
+from \code{sensitivityparametersM()}.
 }
 \examples{
 # Example for relative risk in the total population.
@@ -114,7 +112,7 @@ to selection." Epidemiology (Cambridge, Mass.) 30.4 (2019): 509.
 
 Zetterstrom S, Sjölander A, Waernbaum I. "Investigations of sharp bounds
 for causal effects under selection bias." Statistical Methods in Medical
-Research. 2025.
+Research (2025).
 
 Zetterstrom, Stina and Waernbaum, Ingeborg. "Selection bias and multiple
 inclusion criteria in observational studies" Epidemiologic Methods 11, no.

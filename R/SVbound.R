@@ -90,8 +90,15 @@ SVbound <- function(whichEst, pY1_T1_S1, pY1_T0_S1, pT1_S1 = NULL, pT0_S1 = NULL
     stop('The estimand must be "RR_tot", "RD_tot", "RR_sub" or "RD_sub".')
 
   # Check if the probabilities are valid.
-  if((pY1_T1_S1 < 0 | pY1_T1_S1 > 1 | pY1_T0_S1 < 0 | pY1_T0_S1 > 1 | pT1_S1 > 1 | pT0_S1 > 1 | pT1_S1 < 0 | pT0_S1 < 0))
-    stop("P(Y=1|T=1,I_S=1), P(Y=1|T=0,I_S=1), P(T=1|I_S=1), and P(T=0|I_S=1) cannot be smaller than 0 or larger than 1.")
+  if((pY1_T1_S1 < 0 | pY1_T1_S1 > 1 | pY1_T0_S1 < 0 | pY1_T0_S1 > 1))
+    stop("P(Y=1|T=1,I_S=1) and P(Y=1|T=0,I_S=1) cannot be smaller than 0 or larger than 1.")
+  
+  # Check if the probabilities are valid.
+  if(!is.null(pT1_S1) & !is.null(pT0_S1))
+  {
+    if((pT1_S1 > 1 | pT0_S1 > 1 | pT1_S1 < 0 | pT0_S1 < 0))
+      stop("P(T=1|I_S=1) and P(T=0|I_S=1) cannot be smaller than 0 or larger than 1 (if not set to NULL).") 
+  }
 
   # The observational estimands.
   RRobs = pY1_T1_S1 / pY1_T0_S1
