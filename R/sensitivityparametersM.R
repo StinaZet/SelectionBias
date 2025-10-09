@@ -37,8 +37,7 @@
 #' @param pY1_T1_S1 Input scalar. The observed probability P(Y=1|T=1,I_S=1).
 #' @param pY1_T0_S1 Input scalar. The observed probability P(Y=1|T=0,I_S=1).
 #'   used.
-#' @return A list containing the sensitivity parameters and, for the SV bound,
-#'   an indicator if the treatment has been reversed.
+#' @return A list containing the sensitivity parameters.
 #' @export
 #'
 #' @examples
