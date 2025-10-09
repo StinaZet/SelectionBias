@@ -78,6 +78,10 @@
 #'
 #' @references  Smith, Louisa H., and Tyler J. VanderWeele. "Bounding bias due
 #'   to selection." Epidemiology (Cambridge, Mass.) 30.4 (2019): 509.
+#'   
+#'   Zetterstrom S, Sjölander A, Waernbaum I. "Investigations of sharp bounds 
+#'   for causal effects under selection bias." Statistical Methods in Medical 
+#'   Research. 2025.
 #'
 #'   Zetterstrom, Stina and Waernbaum, Ingeborg. "Selection bias and multiple
 #'   inclusion criteria in observational studies" Epidemiologic Methods 11, no.
