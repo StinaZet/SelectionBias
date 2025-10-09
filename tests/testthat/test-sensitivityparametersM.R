@@ -35,14 +35,14 @@ test_that("BFs take specific values with one selection variable and U and V are 
   Y = c(1, 1, 1)
   S = matrix(c(1, 1, 1, 1), nrow = 1, byrow = TRUE)
 
-  # BF_11 should equal 1.1363.
-  expect_equal(round(as.numeric(sensitivityparametersM("RR_tot", "SV", V, U, Tr, Y, S, "P", 0.979, 0.857)[1, 2]), 4), 1.1363)
+  # BF_01 should equal 1.1363.
+  expect_equal(round(as.numeric(sensitivityparametersM("RR_tot", "SV", V, U, Tr, Y, S, "P", 0.979, 0.857)[4, 2]), 4), 1.1363)
 
-  # BF_00 should equal 1.0021.
-  expect_equal(round(as.numeric(sensitivityparametersM("RR_tot", "SV", V, U, Tr, Y, S, "P", 0.979, 0.857)[2, 2]), 4), 1.0021)
+  # BF_10 should equal 1.0021.
+  expect_equal(round(as.numeric(sensitivityparametersM("RR_tot", "SV", V, U, Tr, Y, S, "P", 0.979, 0.857)[3, 2]), 4), 1.0021)
 
-  # BF_1 should equal 1.0153.
-  expect_equal(round(as.numeric(sensitivityparametersM("RR_sub", "SV", V, U, Tr, Y, S, "P", 0.979, 0.857)[1, 2]), 4), 1.0153)
+  # BF_0 should equal 1.0153.
+  expect_equal(round(as.numeric(sensitivityparametersM("RR_sub", "SV", V, U, Tr, Y, S, "P", 0.979, 0.857)[2, 2]), 4), 1.0153)
 })
 
 ##########################################################################################################################################
