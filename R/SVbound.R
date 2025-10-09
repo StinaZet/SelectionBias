@@ -20,16 +20,22 @@
 #'   greater than or equal to 1. Used in the bounds for the total population.
 #' @param RR_UY_T0 Input value. The sensitivity parameter RR_UY|T=0. Must be
 #'   greater than or equal to 1. Used in the bounds for the total population.
-#' @param RR_SU_T1 Input value. The sensitivity parameter RR_SU|T=1. Must be
+#' @param RR_SU_11 Input value. The sensitivity parameter RR_SU|11. Must be
 #'   greater than or equal to 1. Used in the bounds for the total population.
-#' @param RR_SU_T0 Input value. The sensitivity parameter RR_SU|T=0. Must be
+#' @param RR_SU_00 Input value. The sensitivity parameter RR_SU|00. Must be
+#'   greater than or equal to 1. Used in the bounds for the total population.
+#' @param RR_SU_10 Input value. The sensitivity parameter RR_SU|10. Must be
+#'   greater than or equal to 1. Used in the bounds for the total population.
+#' @param RR_SU_01 Input value. The sensitivity parameter RR_SU|01. Must be
 #'   greater than or equal to 1. Used in the bounds for the total population.
 #' @param RR_UY_S1 Input value. The sensitivity parameter RR_UY|S=1. Must be
 #'   greater than or equal to 1. Used in the bounds for the subpopulation.
-#' @param RR_TU_S1 Input value. The sensitivity parameter RR_TU|S=1. Must be
+#' @param RR_TU_1 Input value. The sensitivity parameter RR_TU|1. Must be
+#'   greater than or equal to 1. Used in the bounds for the subpopulation.
+#' @param RR_TU_0 Input value. The sensitivity parameter RR_TU|0. Must be
 #'   greater than or equal to 1. Used in the bounds for the subpopulation.
 #'
-#' @return A list containing the Smith and VanderWeele bound.
+#' @return A list containing the Smith and VanderWeele lower and upper bounds.
 #' @export
 #'
 #' @examples
@@ -51,14 +57,19 @@
 #'
 #' @references  Smith, Louisa H., and Tyler J. VanderWeele. "Bounding bias due
 #'   to selection." Epidemiology (Cambridge, Mass.) 30.4 (2019): 509.
+#'   
+#'   Zetterstrom S, Sjölander A, Waernbaum I. "Investigations of sharp bounds 
+#'   for causal effects under selection bias." Statistical Methods in Medical 
+#'   Research. 2025.
 #'
 #'   Zetterstrom, Stina and Waernbaum, Ingeborg. "Selection bias and multiple
 #'   inclusion criteria in observational studies" Epidemiologic Methods 11, no.
 #'   1 (2022): 20220108.
 #'
 SVbound <- function(whichEst, pY1_T1_S1, pY1_T0_S1,
-                    RR_UY_T1 = NULL, RR_UY_T0 = NULL, RR_SU_T1 = NULL,
-                    RR_SU_T0 = NULL, RR_UY_S1 = NULL, RR_TU_S1 = NULL)
+                    RR_UY_T1 = NULL, RR_UY_T0 = NULL, RR_SU_11 = NULL,
+                    RR_SU_00 = NULL, RR_SU_10 = NULL, RR_SU_01 = NULL,
+                    RR_UY_S1 = NULL, RR_TU_1 = NULL, RR_TU_0 = NULL)
 {
   # Check if the estimand is one of the four "RR_tot", "RD_tot", "RR_sub", "RD_sub".
   if(whichEst != "RR_tot" & whichEst != "RD_tot" & whichEst != "RR_sub" & whichEst != "RD_sub")
@@ -76,61 +87,65 @@ SVbound <- function(whichEst, pY1_T1_S1, pY1_T0_S1,
   if(whichEst == "RR_tot" | whichEst == "RD_tot")
   {
     # Check if the correct sensitivity parameters are specified.
-    if(is.null(RR_UY_T1) | is.null(RR_UY_T0) | is.null(RR_SU_T1) | is.null(RR_SU_T0))
+    if(is.null(RR_UY_T1) | is.null(RR_UY_T0) | is.null(RR_SU_11) | is.null(RR_SU_00) | is.null(RR_SU_10) | is.null(RR_SU_01))
       stop("When the total population is of interest, RR_UY_T1, RR_UY_T0,
-           RR_SU_T1 and RR_SU_T0 cannot be equal to NULL." )
+           RR_SU_11, RR_SU_00, RR_SU_10, and RR_SU_01 cannot be equal to NULL." )
 
     # Check if the sensitivity parameters are valid.
-    if(RR_UY_T1 < 1 | RR_UY_T0 < 1 | RR_SU_T1 < 1 | RR_SU_T0 < 1)
+    if(RR_UY_T1 < 1 | RR_UY_T0 < 1 | RR_SU_11 < 1 | RR_SU_00 < 1 | RR_SU_10 < 1 | RR_SU_01 < 1)
       stop("All sensitivity parameters must be greater than or equal to 1.")
 
-    # Calculate BF_1 and BF_0. Used in both "RR_tot" and "RD_tot".
-    BF1 = (RR_UY_T1 * RR_SU_T1) / (RR_UY_T1 + RR_SU_T1 - 1)
-    BF0 = (RR_UY_T0 * RR_SU_T0) / (RR_UY_T0 + RR_SU_T0 - 1)
+    # Calculate BF_11, BF_00, BF_10, and BF_01. Used in both "RR_tot" and "RD_tot".
+    BF11 = (RR_UY_T1 * RR_SU_11) / (RR_UY_T1 + RR_SU_11 - 1)
+    BF00 = (RR_UY_T0 * RR_SU_00) / (RR_UY_T0 + RR_SU_00 - 1)
+    BF10 = (RR_UY_T1 * RR_SU_10) / (RR_UY_T1 + RR_SU_10 - 1)
+    BF01 = (RR_UY_T0 * RR_SU_01) / (RR_UY_T0 + RR_SU_01 - 1)
 
     # SV bound for RR in tot pop.
-    bound = BF1 * BF0
-    boundRRtot = round((RRobs / bound), 2)
+    lowerboundRRtot = round((RRobs / (BF11 * BF00)), 2)
+    upperboundRRtot = round((RRobs * (BF10 * BF01)), 2)
 
 
     # SV bound for RD in tot pop.
-    bound = BF1 - pY1_T1_S1 / BF1 + pY1_T0_S1 * BF0
-    boundRDtot = round((RDobs - bound), 2)
+    lowerboundRDtot = round((RDobs - (BF11 - pY1_T1_S1 / BF11 + pY1_T0_S1 * BF00)), 2)
+    upperboundRDtot = round((RDobs + (BF01 - pY1_T0_S1 / BF01 + pY1_T1_S1 * BF10)), 2)
 
 
   }else
   {
     # Check if the correct sensitivity parameters are specified.
-    if(is.null(RR_UY_S1) | is.null(RR_TU_S1))
-      stop("When the subpopulation is of interest, RR_UY_S1 and RR_TU_S1 cannot be equal to NULL." )
+    if(is.null(RR_UY_S1) | is.null(RR_TU_1 | is.null(RR_TU_0))
+      stop("When the subpopulation is of interest, RR_UY_S1, RR_TU_1, and RR_TU_0 cannot be equal to NULL." )
 
     # Check if the sensitivity parameters are valid.
-    if(RR_UY_S1 < 1 | RR_TU_S1 < 1)
+    if(RR_UY_S1 < 1 | RR_TU_1 < 1 | RR_TU_0 < 1)
       stop("All sensitivity parameters must be greater than or equal to 1.")
 
-    # Calculate BF_U. Used in both "RR_sub" and "RD_sub".
-    BFU = (RR_UY_S1 * RR_TU_S1) / (RR_UY_S1 + RR_TU_S1 - 1)
+    # Calculate BF_1. Used in both "RR_sub" and "RD_sub".
+    BF1 = (RR_UY_S1 * RR_TU_1) / (RR_UY_S1 + RR_TU_1 - 1)
+    BF0 = (RR_UY_S1 * RR_TU_0) / (RR_UY_S1 + RR_TU_0 - 1)
 
     # SV bound for RR in subpop.
-    boundRRs = round(RRobs / BFU, 2)
+    lowerboundRRs = round(RRobs / BF1, 2)
+    upperboundRRs = round(RRobs * BF0, 2)
 
     # SV bound for RD in subpop.
-    bound = max((pY1_T0_S1 * (BFU - 1)), (pY1_T1_S1 * (1 - 1 / BFU)))
-    boundRDs = round((RDobs - bound), 2)
+    lowerboundRDs = round((RDobs - max((pY1_T0_S1 * (BF1 - 1)), (pY1_T1_S1 * (1 - 1 / BF1)))), 2)
+    upperboundRDs = round((RDobs + max((pY1_T1_S1 * (BF0 - 1)), (pY1_T0_S1 * (1 - 1 / BF0)))), 2)
 
   }
 
   # The return list.
-  heading = c("SV bound")
+  heading = c("SV lower bound", "SV upper bound")
 
   if(whichEst == "RR_tot"){
-    values = list(boundRRtot)
+    values = list(c(lowerboundRRtot, upperboundRRtot))
   }else if(whichEst == "RD_tot"){
-    values = list(boundRDtot)
+    values = list(c(lowerboundRDtot,upperboundRDtot))
   }else if(whichEst == "RR_sub"){
-    values = list(boundRRs)
+    values = list(c(lowerboundRRs, upperboundRRs))
   }else{
-    values = list(boundRDs)
+    values = list(c(lowerboundRDs, upperboundRDs))
   }
 
   returnDat = matrix(cbind(heading, values), ncol = 2)

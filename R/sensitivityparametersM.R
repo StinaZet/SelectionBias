@@ -42,7 +42,7 @@
 #'
 #' @examples
 #'
-#' # Examples with no selection bias.
+#' # Example with no selection bias.
 #' V = matrix(c(1, 0, 0.1, 0.9), ncol = 2)
 #' U = matrix(c(1, 0, 0.1, 0.9), ncol = 2)
 #' Tr = c(0, 1)
@@ -59,7 +59,7 @@
 #'  pY1_T1_S1 = probT1, pY1_T0_S1 = probT0)
 #'
 #'
-#' # Examples with selection bias. DGP from the zika example.
+#' # Example with selection bias. DGP from the zika example.
 #' V = matrix(c(1, 0, 0.85, 0.15), ncol = 2)
 #' U = matrix(c(1, 0, 0.5, 0.5), ncol = 2)
 #' Tr = c(-6.2, 1.75)
@@ -166,40 +166,19 @@ sensitivityparametersM <- function(whichEst, whichBound, Vval, Uval, Tcoef, Ycoe
   # Calculate the bias and treatment effect for the parameter of interest
   biasAndObsProb = calcselbias(pY1, pY0, pT, pSmat, pU, pV, whichEst, obsProb)
 
-  # To check if the bias is negative and re-coding of the treatment is needed.
-  testSelBias = biasAndObsProb[1]
-
   # Check if the selection bias is a numerical value. If not, throw an error.
   if(is.nan(testSelBias)) stop('Input parameters result in 0/0. This can for
                                instance happen if P(T=t|V)=0 or P(I_S=1|U,V)=0.')
 
   biasLimit = ifelse(whichEst == "RD_sub" | whichEst == "RD_tot", 0, 1)
 
-  # Check if the bias is negative, and if it is re-code treatment and calculate
-  # the new bias and treatment effect.
-  if(testSelBias < biasLimit)
-  {
-    revTreat = TRUE
-    obsProb = c(pY1_T0_S1, pY1_T1_S1)
-    pTnew = rbind(pT[2, ], pT[1, ])
-    lenS = length(pSmat[ , 1])
-    pSmatNew = as.data.frame(matrix(rbind(as.matrix(pSmat[(lenS / 4 + 1) : (lenS / 2), ]),
-                                          as.matrix(pSmat[1 : (lenS / 4), ]),
-                                          as.matrix(pSmat[(3 * lenS / 4 + 1) : lenS, ]),
-                                          as.matrix(pSmat[(lenS / 2 + 1) : (3 * lenS / 4), ])), nrow = lenS))
-    biasAndObsProbnew = calcselbias(pY0, pY1, pTnew, pSmatNew, pU, pV, whichEst, obsProb)
-    selBias = biasAndObsProbnew[1]
-  }else {selBias = biasAndObsProb[1]
-  revTreat = FALSE}
+  selBias = biasAndObsProb[1]
 
   ### END CALCULATING THE BIAS AND THE OBSERVED PROBABILITIES ###
 
   ### CALCULATING THE SV BOUND ###
-
-  if(testSelBias < biasLimit)
-  {
-    SVbound = calcSVbound(pY0, pY1, pTnew, pSmatNew, pU, pV, whichEst, obsProb)
-  }else{SVbound = calcSVbound(pY1, pY0, pT, pSmat, pU, pV, whichEst, obsProb)}
+  
+  SVbound = calcSVbound(pY1, pY0, pT, pSmat, pU, pV, whichEst, obsProb)
 
   ### END CALCULATING THE SV BOUND ###
 
@@ -222,19 +201,19 @@ sensitivityparametersM <- function(whichEst, whichBound, Vval, Uval, Tcoef, Ycoe
     }
   }else{
     if(whichEst == "RR_tot"){
-      heading = c("BF_1", "BF_0", "RR_UY|T=1", "RR_UY|T=0", "RR_SU|T=1", "RR_SU|T=0", "Reverse treatment")
-      values = list(SVbound[2], SVbound[3], SVbound[4], SVbound[5], SVbound[6], SVbound[7], as.logical(revTreat))
+      heading = c("BF_11", "BF_00", "BF_10", "BF_01", "RR_UY|T=1", "RR_UY|T=0", "RR_SU|11", "RR_SU|00", "RR_SU_10", "RR_SU_01")
+      values = list(SVbound[1], SVbound[2], SVbound[3], SVbound[4], SVbound[5], SVbound[6], SVbound[7], SVbound[8], SVbound[9], SVbound[10])
     }else if(whichEst == "RD_tot"){
-      heading = c("BF_1", "BF_0", "RR_UY|T=1", "RR_UY|T=0", "RR_SU|T=1", "RR_SU|T=0",
-                  "P(Y=1|T=1,I_S=1)", "P(Y=1|T=0,I_S=1)", "Reverse treatment")
-      values = list(SVbound[2], SVbound[3], SVbound[4], SVbound[5], SVbound[6],
-                    SVbound[7], SVbound[8], SVbound[9], as.logical(revTreat))
+      heading = c("BF_11", "BF_00", "BF_10", "BF_01", "RR_UY|T=1", "RR_UY|T=0", "RR_SU|11", "RR_SU|00", "RR_SU_10", "RR_SU_01",
+                  "P(Y=1|T=1,I_S=1)", "P(Y=1|T=0,I_S=1)")
+      values = list(SVbound[1], SVbound[2], SVbound[3], SVbound[4], SVbound[5], SVbound[6],
+                    SVbound[7], SVbound[8], SVbound[9], SVbound[10],SVbound[11], SVbound[12]))
     }else if(whichEst == "RR_sub"){
-      heading = c("BF_U", "RR_UY|S=1", "RR_TU|S=1", "Reverse treatment")
-      values = list(SVbound[2], SVbound[3], SVbound[4], as.logical(revTreat))
+      heading = c("BF_1", "BF_0", "RR_UY|S=1", "RR_TU|1", "RR_TU|0")
+      values = list(SVbound[1], SVbound[2], SVbound[3], SVbound[4], SVbound[5])
     }else{
-      heading = c("BF_U", "RR_UY|S=1", "RR_TU|S=1", "P(Y=1|T=1,I_S=1)", "P(Y=1|T=0,I_S=1)", "Reverse treatment")
-      values = list(SVbound[2], SVbound[3], SVbound[4], SVbound[5], SVbound[6], as.logical(revTreat))
+      heading = c("BF_1", "BF_0", "RR_UY|S=1", "RR_TU|1", "RR_TU|0", "P(Y=1|T=1,I_S=1)", "P(Y=1|T=0,I_S=1)")
+      values = list(SVbound[1], SVbound[2], SVbound[3], SVbound[4], SVbound[5], SVbound[6], SVbound[7])
     }
   }
 
@@ -242,3 +221,5 @@ sensitivityparametersM <- function(whichEst, whichBound, Vval, Uval, Tcoef, Ycoe
   return(returnDat)
 
 }
+if(estimand == "RD_sub"){returnVec = round(c(BF_1, BF_0, RR_UY_S1, RR_TU_1, RR_TU_0, pY_T1,pY_T0), 4)
+}else{returnVec = round(c(BF_1, BF_0, RR_UY_S1, RR_TU_1, RR_TU_0), 4)}
