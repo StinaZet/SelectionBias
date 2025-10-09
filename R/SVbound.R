@@ -9,13 +9,23 @@
 #'
 #' @param whichEst Input string. Defining the causal estimand of interest.
 #'   Available options are as follows. (1) Relative risk in the total
-#'   population: "RR_tot", (2) Risk difference in the total population:
-#'   "RD_tot", (3) Relative risk in the subpopulation: "RR_sub", (4) Risk
-#'   difference in the subpopulation: "RD_sub".
+#'   population: `"RR_tot"`, (2) Risk difference in the total population:
+#'   `"RD_tot"`, (3) Relative risk in the subpopulation: `"RR_sub"`, (4) Risk
+#'   difference in the subpopulation: `"RD_sub"`.
 #' @param pY1_T1_S1 Input value. The probability P(Y=1|T=1,I_S=1). Must be
 #'   between 0 and 1.
 #' @param pY1_T0_S1 Input value. The probability P(Y=1|T=0,I_S=1). Must be
 #'   between 0 and 1.
+#' @param pT1_S1 Input value. The probability P(T=1|I_S=1). Must be
+#'   between 0 and 1. Only used for the alternative SV bound for the risk 
+#'   difference in the subpopulation. If a value is given to `pT1_S1` and
+#'   `pT0_S1`, the alternative bound is used. If they are set to `NULL`, 
+#'   the original SV bound will be used.
+#' @param pT0_S1 Input value. The probability P(T=1|I_S=1). Must be
+#'   between 0 and 1. Only used for the alternative SV bound for the risk 
+#'   difference in the subpopulation. If a value is given to `pT1_S1` and
+#'   `pT0_S1`, the alternative bound is used. If they are set to `NULL`, 
+#'   the original SV bound will be used.
 #' @param RR_UY_T1 Input value. The sensitivity parameter RR_UY|T=1. Must be
 #'   greater than or equal to 1. Used in the bounds for the total population.
 #' @param RR_UY_T0 Input value. The sensitivity parameter RR_UY|T=0. Must be
@@ -56,6 +66,10 @@
 #' # Example for risk difference in the subpopulation.
 #' SVbound(whichEst = "RD_sub", pY1_T1_S1 = 0.05, pY1_T0_S1 = 0.01,
 #'  RR_UY_S1 = 2.71, RR_TU_1 = 2.33, RR_TU_0 = 2.33)
+#'  
+#' # Example for risk difference in the subpopulation with the alternative bound.
+#' SVbound(whichEst = "RD_sub", pY1_T1_S1 = 0.05, pY1_T0_S1 = 0.01, pT1_S1 = 0.6,
+#' pT0_S1 = 0.3, RR_UY_S1 = 2.71, RR_TU_1 = 2.33, RR_TU_0 = 2.33)
 #'
 #' @references  Smith, Louisa H., and Tyler J. VanderWeele. "Bounding bias due
 #'   to selection." Epidemiology (Cambridge, Mass.) 30.4 (2019): 509.
@@ -68,7 +82,7 @@
 #'   inclusion criteria in observational studies" Epidemiologic Methods 11, no.
 #'   1 (2022): 20220108.
 #'
-SVbound <- function(whichEst, pY1_T1_S1, pY1_T0_S1,
+SVbound <- function(whichEst, pY1_T1_S1, pY1_T0_S1, pT1_S1 = NULL, pT0_S1 = NULL,
                     RR_UY_T1 = NULL, RR_UY_T0 = NULL, RR_SU_11 = NULL,
                     RR_SU_00 = NULL, RR_SU_10 = NULL, RR_SU_01 = NULL,
                     RR_UY_S1 = NULL, RR_TU_1 = NULL, RR_TU_0 = NULL)
@@ -130,15 +144,28 @@ SVbound <- function(whichEst, pY1_T1_S1, pY1_T0_S1,
     # SV bound for RR in subpop.
     lowerboundRRs = round(RRobs / BF1, 2)
     upperboundRRs = round(RRobs * BF0, 2)
-
-    # SV bound for RD in subpop.
-    lowerboundRDs = round((RDobs - max((pY1_T0_S1 * (BF1 - 1)), (pY1_T1_S1 * (1 - 1 / BF1)))), 2)
-    upperboundRDs = round((RDobs + max((pY1_T1_S1 * (BF0 - 1)), (pY1_T0_S1 * (1 - 1 / BF0)))), 2)
-
+    
+    # Check if the alternative SV bound is calculated.
+    if(!is.null(pT1_S1) & !is.null(pT0_S1))
+    {
+      # Alternative SV bound for RD in subpop.
+      lowerboundRDs = round((RDobs - (pY1_T0_S1 * pT1_S1 * (BF1 - 1) + pY1_T1_S1 * pT0_S1 * (1 - 1 / BF1))), 2)
+      upperboundRDs = round((RDobs + (pY1_T1_S1 * pT0_S1 * (BF0 - 1) + pY1_T0_S1 * pT1_S1 * (1 - 1 / BF0))), 2)
+    } else{
+      # SV bound for RD in subpop.
+      lowerboundRDs = round((RDobs - max((pY1_T0_S1 * (BF1 - 1)), (pY1_T1_S1 * (1 - 1 / BF1)))), 2)
+      upperboundRDs = round((RDobs + max((pY1_T1_S1 * (BF0 - 1)), (pY1_T0_S1 * (1 - 1 / BF0)))), 2)
+    }
   }
-
-  # The return list.
-  heading = c("SV lower bound", "SV upper bound")
+  
+  if(!is.null(pT1_S1) & !is.null(pT0_S1))
+  {
+    # The return list.
+    heading = c("Alternative SV lower bound", "Alternative SV upper bound")
+  } else{
+    # The return list.
+    heading = c("SV lower bound", "SV upper bound")
+  }
 
   if(whichEst == "RR_tot"){
     values = list(lowerboundRRtot, upperboundRRtot)

@@ -4,9 +4,9 @@
 #'
 #' @param whichEst Input string. Defining the causal estimand of interest.
 #'   Available options are as follows. (1) Relative risk in the total
-#'   population: "RR_tot", (2) Risk difference in the total population:
-#'   "RD_tot", (3) Relative risk in the subpopulation: "RR_sub", (4) Risk
-#'   difference in the subpopulation: "RD_sub".
+#'   population: `"RR_tot"`, (2) Risk difference in the total population:
+#'   `"RD_tot"`, (3) Relative risk in the subpopulation: `"RR_sub"`, (4) Risk
+#'   difference in the subpopulation: `"RD_sub"`.
 #' @param outcome Input vector. A binary outcome variable. Either the data
 #' vector (length>=3) or two conditional outcome probabilities with
 #' P(Y=1|T=1,I_s=1) and P(Y=1|T=0,I_s=1) as first and second element.

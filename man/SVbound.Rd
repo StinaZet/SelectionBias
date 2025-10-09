@@ -8,6 +8,8 @@ SVbound(
   whichEst,
   pY1_T1_S1,
   pY1_T0_S1,
+  pT1_S1 = NULL,
+  pT0_S1 = NULL,
   RR_UY_T1 = NULL,
   RR_UY_T0 = NULL,
   RR_SU_11 = NULL,
@@ -31,6 +33,18 @@ between 0 and 1.}
 
 \item{pY1_T0_S1}{Input value. The probability P(Y=1|T=0,I_S=1). Must be
 between 0 and 1.}
+
+\item{pT1_S1}{Input value. The probability P(T=1|I_S=1). Must be
+between 0 and 1. Only used for the alternative SV bound for the risk
+difference in the subpopulation. If a value is given to \code{pT1_S1} and
+\code{pT0_S1}, the alternative bound is used. If they are set to \code{NULL},
+the original SV bound will be used.}
+
+\item{pT0_S1}{Input value. The probability P(T=1|I_S=1). Must be
+between 0 and 1. Only used for the alternative SV bound for the risk
+difference in the subpopulation. If a value is given to \code{pT1_S1} and
+\code{pT0_S1}, the alternative bound is used. If they are set to \code{NULL},
+the original SV bound will be used.}
 
 \item{RR_UY_T1}{Input value. The sensitivity parameter RR_UY|T=1. Must be
 greater than or equal to 1. Used in the bounds for the total population.}
@@ -88,6 +102,10 @@ SVbound(whichEst = "RR_sub", pY1_T1_S1 = 0.05, pY1_T0_S1 = 0.01,
 # Example for risk difference in the subpopulation.
 SVbound(whichEst = "RD_sub", pY1_T1_S1 = 0.05, pY1_T0_S1 = 0.01,
  RR_UY_S1 = 2.71, RR_TU_1 = 2.33, RR_TU_0 = 2.33)
+ 
+# Example for risk difference in the subpopulation with the alternative bound.
+SVbound(whichEst = "RD_sub", pY1_T1_S1 = 0.05, pY1_T0_S1 = 0.01, pT1_S1 = 0.6,
+pT0_S1 = 0.3, RR_UY_S1 = 2.71, RR_TU_1 = 2.33, RR_TU_0 = 2.33)
 
 }
 \references{

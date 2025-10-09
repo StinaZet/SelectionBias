@@ -5,9 +5,9 @@
 #'
 #' @param whichEst Input string. Defining the causal estimand of interest.
 #'   Available options are as follows. (1) Relative risk in the total
-#'   population: "RR_tot", (2) Risk difference in the total population:
-#'   "RD_tot", (3) Relative risk in the subpopulation: "RR_sub", (4) Risk
-#'   difference in the subpopulation: "RD_sub".
+#'   population: `"RR_tot"`, (2) Risk difference in the total population:
+#'   `"RD_tot"`, (3) Relative risk in the subpopulation: `"RR_sub"`, (4) Risk
+#'   difference in the subpopulation: `"RD_sub"`.
 #' @param M Input value. Sensitivity parameter. Must be between 0 and 1 and
 #' larger than m.
 #' @param m Input value. Sensitivity parameter. Must be between 0 and 1 and

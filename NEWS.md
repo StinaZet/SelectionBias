@@ -19,6 +19,8 @@
 
 * Upper SV bounds have been introduced for all causal estimands
 
+* An alternative SV bound for the causal risk difference
+
 * sharpbounds() is added to calculate sharp bounds
 
 * SVboundsharp() is updated and can check sharpness for all SV bounds

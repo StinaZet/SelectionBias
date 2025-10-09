@@ -6,11 +6,12 @@
 #'
 #' @param whichEst Input string. Defining the causal estimand of interest.
 #'   Available options are as follows. (1) Relative risk in the total
-#'   population: "RR_tot", (2) Risk difference in the total population:
-#'   "RD_tot", (3) Relative risk in the subpopulation: "RR_sub", (4) Risk
-#'   difference in the subpopulation: "RD_sub".
+#'   population: `"RR_tot"`, (2) Risk difference in the total population:
+#'   `"RD_tot"`, (3) Relative risk in the subpopulation: `"RR_sub"`, (4) Risk
+#'   difference in the subpopulation: `"RD_sub"`.
 #' @param whichBound Input string. Defining the bound of interest.
-#'   Available options are as follows. (1) SV bound: "SV", (2) GAF bound: "GAF".
+#'   Available options are as follows. (1) SV bound: `"SV"`, (2) sharp bound:
+#'   `"sharp"`, and (3) GAF bound: `"GAF"`.
 #' @param Vval Input matrix. The first column is the values of the categories of
 #'   V. The second column is the probabilities of the categories of V. If V is
 #'   continuous, use a fine grid of values and probabilities.
@@ -32,7 +33,7 @@
 #'   the models for the selection variables. The fourth column is the slopes for
 #'   T in the models for the selection variables.
 #' @param Mmodel Input string. Defining the models for the variables in the M
-#'   structure. If "P", the probit model is used. If "L", the logit model is
+#'   structure. If `"P"`, the probit model is used. If `"L"`, the logit model is
 #' @param pY1_T1_S1 Input scalar. The observed probability P(Y=1|T=1,I_S=1).
 #' @param pY1_T0_S1 Input scalar. The observed probability P(Y=1|T=0,I_S=1).
 #'   used.
@@ -111,8 +112,8 @@ sensitivityparametersM <- function(whichEst, whichBound, Vval, Uval, Tcoef, Ycoe
     stop('The estimand must be "RR_tot", "RD_tot", "RR_sub" or "RD_sub".')
 
   # Check if the bound is one of "SV" and "GAF".
-  if(whichBound != "SV" & whichBound != "GAF")
-    stop('The bound must be "SV" or "GAF".')
+  if(whichBound != "SV" & whichBound != "GAF" & whichBound != "sharp")
+    stop('The bound must be "SV", "sharp", or "GAF".')
 
   # Check dimensions of the input arguments.
   if(length(Vval[1, ]) != 2) stop('The number of columns in Vval must be equal to 2.')
