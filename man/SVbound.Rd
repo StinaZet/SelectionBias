@@ -10,10 +10,13 @@ SVbound(
   pY1_T0_S1,
   RR_UY_T1 = NULL,
   RR_UY_T0 = NULL,
-  RR_SU_T1 = NULL,
-  RR_SU_T0 = NULL,
+  RR_SU_11 = NULL,
+  RR_SU_00 = NULL,
+  RR_SU_10 = NULL,
+  RR_SU_01 = NULL,
   RR_UY_S1 = NULL,
-  RR_TU_S1 = NULL
+  RR_TU_1 = NULL,
+  RR_TU_0 = NULL
 )
 }
 \arguments{
@@ -35,20 +38,29 @@ greater than or equal to 1. Used in the bounds for the total population.}
 \item{RR_UY_T0}{Input value. The sensitivity parameter RR_UY|T=0. Must be
 greater than or equal to 1. Used in the bounds for the total population.}
 
-\item{RR_SU_T1}{Input value. The sensitivity parameter RR_SU|T=1. Must be
+\item{RR_SU_11}{Input value. The sensitivity parameter RR_SU|11. Must be
 greater than or equal to 1. Used in the bounds for the total population.}
 
-\item{RR_SU_T0}{Input value. The sensitivity parameter RR_SU|T=0. Must be
+\item{RR_SU_00}{Input value. The sensitivity parameter RR_SU|00. Must be
+greater than or equal to 1. Used in the bounds for the total population.}
+
+\item{RR_SU_10}{Input value. The sensitivity parameter RR_SU|10. Must be
+greater than or equal to 1. Used in the bounds for the total population.}
+
+\item{RR_SU_01}{Input value. The sensitivity parameter RR_SU|01. Must be
 greater than or equal to 1. Used in the bounds for the total population.}
 
 \item{RR_UY_S1}{Input value. The sensitivity parameter RR_UY|S=1. Must be
 greater than or equal to 1. Used in the bounds for the subpopulation.}
 
-\item{RR_TU_S1}{Input value. The sensitivity parameter RR_TU|S=1. Must be
+\item{RR_TU_1}{Input value. The sensitivity parameter RR_TU|1. Must be
+greater than or equal to 1. Used in the bounds for the subpopulation.}
+
+\item{RR_TU_0}{Input value. The sensitivity parameter RR_TU|0. Must be
 greater than or equal to 1. Used in the bounds for the subpopulation.}
 }
 \value{
-A list containing the Smith and VanderWeele bound.
+A list containing the Smith and VanderWeele lower and upper bounds.
 }
 \description{
 \code{SVbound()} returns a list with the SV bound. All sensitivity parameters for
@@ -61,24 +73,30 @@ be done manually.
 \examples{
 # Example for relative risk in the total population.
 SVbound(whichEst = "RR_tot", pY1_T1_S1 = 0.05, pY1_T0_S1 = 0.01,
- RR_UY_T1 = 2, RR_UY_T0 = 2, RR_SU_T1 = 1.7, RR_SU_T0 = 1.5)
+ RR_UY_T1 = 2, RR_UY_T0 = 2, RR_SU_11 = 1.7, RR_SU_00 = 1.5,
+ RR_SU_10 = 1.7, RR_SU_01 = 1.5)
 
 # Example for risk difference in the total population.
 SVbound(whichEst = "RD_tot", pY1_T1_S1 = 0.05, pY1_T0_S1 = 0.01,
- RR_UY_T1 = 2, RR_UY_T0 = 2, RR_SU_T1 = 1.7, RR_SU_T0 = 1.5)
+ RR_UY_T1 = 2, RR_UY_T0 = 2, RR_SU_11 = 1.7, RR_SU_00 = 1.5,
+ RR_SU_10 = 1.7, RR_SU_01 = 1.5)
 
 # Example for relative risk in the subpopulation.
 SVbound(whichEst = "RR_sub", pY1_T1_S1 = 0.05, pY1_T0_S1 = 0.01,
- RR_UY_S1 = 2.71, RR_TU_S1 = 2.33)
+ RR_UY_S1 = 2.71, RR_TU_1 = 2.33, RR_TU_0 = 2.33)
 
 # Example for risk difference in the subpopulation.
 SVbound(whichEst = "RD_sub", pY1_T1_S1 = 0.05, pY1_T0_S1 = 0.01,
- RR_UY_S1 = 2.71, RR_TU_S1 = 2.33)
+ RR_UY_S1 = 2.71, RR_TU_1 = 2.33, RR_TU_0 = 2.33)
 
 }
 \references{
 Smith, Louisa H., and Tyler J. VanderWeele. "Bounding bias due
 to selection." Epidemiology (Cambridge, Mass.) 30.4 (2019): 509.
+
+Zetterstrom S, Sjölander A, Waernbaum I. "Investigations of sharp bounds
+for causal effects under selection bias." Statistical Methods in Medical
+Research. 2025.
 
 Zetterstrom, Stina and Waernbaum, Ingeborg. "Selection bias and multiple
 inclusion criteria in observational studies" Epidemiologic Methods 11, no.

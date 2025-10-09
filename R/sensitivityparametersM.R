@@ -169,14 +169,15 @@ sensitivityparametersM <- function(whichEst, whichBound, Vval, Uval, Tcoef, Ycoe
 
   # Calculate the bias and treatment effect for the parameter of interest
   biasAndObsProb = calcselbias(pY1, pY0, pT, pSmat, pU, pV, whichEst, obsProb)
+  
+  biasLimit = ifelse(whichEst == "RD_sub" | whichEst == "RD_tot", 0, 1)
+  
+  selBias = biasAndObsProb[1]
 
   # Check if the selection bias is a numerical value. If not, throw an error.
-  if(is.nan(testSelBias)) stop('Input parameters result in 0/0. This can for
+  if(is.nan(selBias)) stop('Input parameters result in 0/0. This can for
                                instance happen if P(T=t|V)=0 or P(I_S=1|U,V)=0.')
 
-  biasLimit = ifelse(whichEst == "RD_sub" | whichEst == "RD_tot", 0, 1)
-
-  selBias = biasAndObsProb[1]
 
   ### END CALCULATING THE BIAS AND THE OBSERVED PROBABILITIES ###
 
@@ -211,7 +212,7 @@ sensitivityparametersM <- function(whichEst, whichBound, Vval, Uval, Tcoef, Ycoe
       heading = c("BF_11", "BF_00", "BF_10", "BF_01", "RR_UY|T=1", "RR_UY|T=0", "RR_SU|11", "RR_SU|00", "RR_SU_10", "RR_SU_01",
                   "P(Y=1|T=1,I_S=1)", "P(Y=1|T=0,I_S=1)")
       values = list(SVbound[1], SVbound[2], SVbound[3], SVbound[4], SVbound[5], SVbound[6],
-                    SVbound[7], SVbound[8], SVbound[9], SVbound[10],SVbound[11], SVbound[12]))
+                    SVbound[7], SVbound[8], SVbound[9], SVbound[10],SVbound[11], SVbound[12])
     }else if(whichEst == "RR_sub"){
       heading = c("BF_1", "BF_0", "RR_UY|S=1", "RR_TU|1", "RR_TU|0")
       values = list(SVbound[1], SVbound[2], SVbound[3], SVbound[4], SVbound[5])
@@ -225,5 +226,4 @@ sensitivityparametersM <- function(whichEst, whichBound, Vval, Uval, Tcoef, Ycoe
   return(returnDat)
 
 }
-if(estimand == "RD_sub"){returnVec = round(c(BF_1, BF_0, RR_UY_S1, RR_TU_1, RR_TU_0, pY_T1,pY_T0), 4)
-}else{returnVec = round(c(BF_1, BF_0, RR_UY_S1, RR_TU_1, RR_TU_0), 4)}
+

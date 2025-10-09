@@ -31,11 +31,11 @@ is calculated for a dataset/probabilities from data.
 ## Installation
 
 You can install the development version of SelectionBias from Github
-(https://github.com/stizet/SelectionBias) with:
+(https://github.com/StinaZet/SelectionBias) with:
 
 ``` r
 # install.packages("devtools") 
-# devtools::install_github("stizet/SelectionBias")
+# devtools::install_github("StinaZet/SelectionBias")
 ```
 
 ## Bound examples
@@ -94,11 +94,10 @@ the input is the output from `sensitivityparametersM()` above:
 ```{r}
 # library(SelectionBias)
 SVbound(whichEst = "RR_sub", pY1_T1_S1 = 0.004, pY1_T0_S1 = 0.286,
-        RR_UY_S1 = 2.71, RR_TU_S1 = 2.33)
+        RR_UY_S1 = 2.71, RR_TU_1 = 2.33, RR_TU_0 = 2.33)
 ```
-The output is the SV bound. Here, the treatment has been recoded as indicated by
-`sensitivityparametersM()`. Note that the eventual recoding of the treatment has
-to be done manually, as discussed in the corresponding article.
+The output is the lower and upper SV bound. The upper SV bound was presented
+in Zetterstrom, Sjölander and Waernbaum (2025).
 
 The GAF bounds are calculated in `GAFbound()` where the user input is the
 sensitivity parameters and either a dataset or probabilities from the data. The
@@ -113,9 +112,7 @@ must be given. Below is an example where the input is the output from
 GAFbound(whichEst = "RR_sub", M = 0.4502, m = 0.002, 
          outcome = mic_ceph[sel_ind == 1], treatment = zika[sel_ind == 1])
 ```
-The output is the GAF lower and upper bounds. Note that the treatment does not
-need to be recoded since there is both a lower and upper bound. Please have this
-in mind when comparing the bounds to the SV bound.
+The output is the GAF lower and upper bounds. 
 
 The CAF bounds are calculated in `CAFbound()` where the user input is the
 sensitivity parameters and either a dataset or probabilities from the data. If
@@ -131,9 +128,7 @@ dataset:
 CAFbound(whichEst = "RR_sub", M = 0.5, m = 0.001, outcome = c(0.286, 0.004),
           treatment = c(0.002, 0.998))
 ```
-The output is the CAF lower and upper bounds. Note that the treatment does not
-need to be recoded since there is both a lower and upper bound. Please have this
-in mind when comparing the bounds to the SV bound.
+The output is the CAF lower and upper bounds. 
 
 The AF bound is calculated in `AFbound()` where the user input is either a
 dataset or probabilities from the data. If interest lies in the total
@@ -148,9 +143,7 @@ AFbound(whichEst = "RR_sub", outcome = c(0.286, 0.004),
         treatment = c(0.002, 0.998))
 ```
 The output is the AF lower and upper bounds. The difference in these two
-examples comes from rounding errors. Note that the treatment does not need to be
-recoded since there is both a lower and upper bound. Please have this in mind
-when comparing the bounds to the SV bound.
+examples comes from rounding errors.
 
 
 ## Sharp example

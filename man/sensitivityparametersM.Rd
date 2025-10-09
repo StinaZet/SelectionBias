@@ -71,7 +71,7 @@ for an assumed model.
 }
 \examples{
 
-# Examples with no selection bias.
+# Example with no selection bias.
 V = matrix(c(1, 0, 0.1, 0.9), ncol = 2)
 U = matrix(c(1, 0, 0.1, 0.9), ncol = 2)
 Tr = c(0, 1)
@@ -88,7 +88,7 @@ sensitivityparametersM(whichEst = "RR_tot", whichBound = "GAF", Vval = V,
  pY1_T1_S1 = probT1, pY1_T0_S1 = probT0)
 
 
-# Examples with selection bias. DGP from the zika example.
+# Example with selection bias. DGP from the zika example.
 V = matrix(c(1, 0, 0.85, 0.15), ncol = 2)
 U = matrix(c(1, 0, 0.5, 0.5), ncol = 2)
 Tr = c(-6.2, 1.75)
@@ -109,6 +109,10 @@ sensitivityparametersM(whichEst = "RR_sub", whichBound = "GAF", Vval = V,
 \references{
 Smith, Louisa H., and Tyler J. VanderWeele. "Bounding bias due
 to selection." Epidemiology (Cambridge, Mass.) 30.4 (2019): 509.
+
+Zetterstrom S, Sjölander A, Waernbaum I. "Investigations of sharp bounds
+for causal effects under selection bias." Statistical Methods in Medical
+Research. 2025.
 
 Zetterstrom, Stina and Waernbaum, Ingeborg. "Selection bias and multiple
 inclusion criteria in observational studies" Epidemiologic Methods 11, no.

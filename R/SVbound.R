@@ -116,7 +116,7 @@ SVbound <- function(whichEst, pY1_T1_S1, pY1_T0_S1,
   }else
   {
     # Check if the correct sensitivity parameters are specified.
-    if(is.null(RR_UY_S1) | is.null(RR_TU_1 | is.null(RR_TU_0))
+    if(is.null(RR_UY_S1) | is.null(RR_TU_1 ) | is.null(RR_TU_0))
       stop("When the subpopulation is of interest, RR_UY_S1, RR_TU_1, and RR_TU_0 cannot be equal to NULL." )
 
     # Check if the sensitivity parameters are valid.
@@ -141,13 +141,13 @@ SVbound <- function(whichEst, pY1_T1_S1, pY1_T0_S1,
   heading = c("SV lower bound", "SV upper bound")
 
   if(whichEst == "RR_tot"){
-    values = list(c(lowerboundRRtot, upperboundRRtot))
+    values = list(lowerboundRRtot, upperboundRRtot)
   }else if(whichEst == "RD_tot"){
-    values = list(c(lowerboundRDtot,upperboundRDtot))
+    values = list(lowerboundRDtot,upperboundRDtot)
   }else if(whichEst == "RR_sub"){
-    values = list(c(lowerboundRRs, upperboundRRs))
+    values = list(lowerboundRRs, upperboundRRs)
   }else{
-    values = list(c(lowerboundRDs, upperboundRDs))
+    values = list(lowerboundRDs, upperboundRDs)
   }
 
   returnDat = matrix(cbind(heading, values), ncol = 2)

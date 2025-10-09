@@ -84,7 +84,7 @@ calcSVbound <- function(Y1, Y0, Tr, S, U, V, estimand, obsProb)
     # RR_(SU|11), max_u(P(U = u|T = 1, I_S = 1) / P(U = u|T = 1, I_S = 0)).
     RR_SU_11 = max(pUT1S1 / pUT1S0)
     # RR_(SU|00), max_u(P(U = u|T = 0, I_S = 0) / P(U = u|T = 0, I_S = 1)).
-    RR_SU_01 = max(pUT0S0 / pUT0S1)
+    RR_SU_00 = max(pUT0S0 / pUT0S1)
     # RR_(SU|10), max_u(P(U = u|T = 1, I_S = 0) / P(U = u|T = 1, I_S = 1)).
     RR_SU_10 = max(pUT1S0 / pUT1S1)
     # RR_(SU|01), max_u(P(U = u|T = 0, I_S = 1) / P(U = u|T = 0, I_S = 0)).

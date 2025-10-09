@@ -11,3 +11,14 @@
 * CAFbound() is added to calculate the CAF bounds
 
 * AFbound() is updated according to new theoretical results
+
+
+# SelectionBias 2.1.0
+
+* SVboundparametersM() have been removed
+
+* Upper SV bounds have been introduced for all causal estimands
+
+* sharpbounds() is added to calculate sharp bounds
+
+* SVboundsharp() is updated and can check sharpness for all SV bounds
