@@ -19,7 +19,7 @@
 #'   difference in the subpopulation. If a value is given to `pT1_S1` and
 #'   `pT0_S1`, the alternative bound is used. If they are set to `NULL`, 
 #'   the original SV bound will be used.
-#' @param pT0_S1 Input value. The probability P(T=1|I_S=1). Must be
+#' @param pT0_S1 Input value. The probability P(T=0|I_S=1). Must be
 #'   between 0 and 1. Only used for the alternative SV bound for the risk 
 #'   difference in the subpopulation. If a value is given to `pT1_S1` and
 #'   `pT0_S1`, the alternative bound is used. If they are set to `NULL`, 
