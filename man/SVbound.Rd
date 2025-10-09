@@ -24,9 +24,9 @@ SVbound(
 \arguments{
 \item{whichEst}{Input string. Defining the causal estimand of interest.
 Available options are as follows. (1) Relative risk in the total
-population: "RR_tot", (2) Risk difference in the total population:
-"RD_tot", (3) Relative risk in the subpopulation: "RR_sub", (4) Risk
-difference in the subpopulation: "RD_sub".}
+population: \code{"RR_tot"}, (2) Risk difference in the total population:
+\code{"RD_tot"}, (3) Relative risk in the subpopulation: \code{"RR_sub"}, (4) Risk
+difference in the subpopulation: \code{"RD_sub"}.}
 
 \item{pY1_T1_S1}{Input value. The probability P(Y=1|T=1,I_S=1). Must be
 between 0 and 1.}

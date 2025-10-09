@@ -20,12 +20,13 @@ sensitivityparametersM(
 \arguments{
 \item{whichEst}{Input string. Defining the causal estimand of interest.
 Available options are as follows. (1) Relative risk in the total
-population: "RR_tot", (2) Risk difference in the total population:
-"RD_tot", (3) Relative risk in the subpopulation: "RR_sub", (4) Risk
-difference in the subpopulation: "RD_sub".}
+population: \code{"RR_tot"}, (2) Risk difference in the total population:
+\code{"RD_tot"}, (3) Relative risk in the subpopulation: \code{"RR_sub"}, (4) Risk
+difference in the subpopulation: \code{"RD_sub"}.}
 
 \item{whichBound}{Input string. Defining the bound of interest.
-Available options are as follows. (1) SV bound: "SV", (2) GAF bound: "GAF".}
+Available options are as follows. (1) SV bound: \code{"SV"}, (2) sharp bound:
+\code{"sharp"}, and (3) GAF bound: \code{"GAF"}.}
 
 \item{Vval}{Input matrix. The first column is the values of the categories of
 V. The second column is the probabilities of the categories of V. If V is
@@ -53,7 +54,7 @@ the models for the selection variables. The fourth column is the slopes for
 T in the models for the selection variables.}
 
 \item{Mmodel}{Input string. Defining the models for the variables in the M
-structure. If "P", the probit model is used. If "L", the logit model is}
+structure. If \code{"P"}, the probit model is used. If \code{"L"}, the logit model is}
 
 \item{pY1_T1_S1}{Input scalar. The observed probability P(Y=1|T=1,I_S=1).}
 

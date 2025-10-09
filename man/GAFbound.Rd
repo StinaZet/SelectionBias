@@ -9,9 +9,9 @@ GAFbound(whichEst, M, m, outcome, treatment, selection = NULL)
 \arguments{
 \item{whichEst}{Input string. Defining the causal estimand of interest.
 Available options are as follows. (1) Relative risk in the total
-population: "RR_tot", (2) Risk difference in the total population:
-"RD_tot", (3) Relative risk in the subpopulation: "RR_sub", (4) Risk
-difference in the subpopulation: "RD_sub".}
+population: \code{"RR_tot"}, (2) Risk difference in the total population:
+\code{"RD_tot"}, (3) Relative risk in the subpopulation: \code{"RR_sub"}, (4) Risk
+difference in the subpopulation: \code{"RD_sub"}.}
 
 \item{M}{Input value. Sensitivity parameter. Must be between 0 and 1, larger
 than m and larger than max_t P(Y=1|T=t,I_s=1).}

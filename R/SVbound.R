@@ -3,9 +3,7 @@
 #' `SVbound()` returns a list with the SV bound. All sensitivity parameters for
 #' the population of interest must be set to numbers, and the rest can be left
 #' as `NULL`. The sensitivity parameters can be inserted directly or as output
-#' from `sensitivityparametersM()`. If the causal estimand is expected to be
-#' larger than the observational estimand, the recoding of the treatment has to
-#' be done manually.
+#' from `sensitivityparametersM()`. 
 #'
 #' @param whichEst Input string. Defining the causal estimand of interest.
 #'   Available options are as follows. (1) Relative risk in the total
@@ -76,7 +74,7 @@
 #'   
 #'   Zetterstrom S, Sjölander A, Waernbaum I. "Investigations of sharp bounds 
 #'   for causal effects under selection bias." Statistical Methods in Medical 
-#'   Research. 2025.
+#'   Research (2025).
 #'
 #'   Zetterstrom, Stina and Waernbaum, Ingeborg. "Selection bias and multiple
 #'   inclusion criteria in observational studies" Epidemiologic Methods 11, no.
@@ -92,8 +90,8 @@ SVbound <- function(whichEst, pY1_T1_S1, pY1_T0_S1, pT1_S1 = NULL, pT0_S1 = NULL
     stop('The estimand must be "RR_tot", "RD_tot", "RR_sub" or "RD_sub".')
 
   # Check if the probabilities are valid.
-  if((pY1_T1_S1 < 0 | pY1_T1_S1 > 1 | pY1_T0_S1 < 0 | pY1_T0_S1 > 1))
-    stop("P(Y=1|T=1,I_S=1) and P(Y=1|T=0,I_S=1) cannot be smaller than 0 or larger than 1.")
+  if((pY1_T1_S1 < 0 | pY1_T1_S1 > 1 | pY1_T0_S1 < 0 | pY1_T0_S1 > 1 | pT1_S1 > 1 | pT0_S1 > 1 | pT1_S1 < 0 | pT0_S1 < 0))
+    stop("P(Y=1|T=1,I_S=1), P(Y=1|T=0,I_S=1), P(T=1|S=1), and P(T=0|S=1) cannot be smaller than 0 or larger than 1.")
 
   # The observational estimands.
   RRobs = pY1_T1_S1 / pY1_T0_S1
