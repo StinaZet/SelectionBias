@@ -19,9 +19,11 @@
 #' @param pT0_S1 Input value. The probability P(T=1|I_S=1). Must be
 #'   between 0 and 1. 
 #' @param pS1_T1 Input value. The probability P(I_S=1|T=1). Must be
-#'   between 0 and 1. Can be set to 0 if the value is unknown.
+#'   between 0 and 1. Can be set to 0 if the value is unknown. Only needed
+#'   for the causal estimands in the total population.
 #' @param pS1_T0 Input value. The probability P(I_S=1|T=0). Must be
-#'   between 0 and 1. Can be set to 0 if the value is unknown.
+#'   between 0 and 1. Can be set to 0 if the value is unknown. Only needed
+#'   for the causal estimands in the total population.
 #' @param RR_UY_T1 Input value. The sensitivity parameter RR_UY|T=1. Must be
 #'   greater than or equal to 1. Used in the bounds for the total population.
 #' @param RR_UY_T0 Input value. The sensitivity parameter RR_UY|T=0. Must be
@@ -47,21 +49,23 @@
 #' @examples
 #' # Example for relative risk in the total population.
 #' sharpbound(whichEst = "RR_tot", pY1_T1_S1 = 0.05, pY1_T0_S1 = 0.01,
+#'  pT1_S1 = 0.2, pT0_S1 = 0.1, pS1_T1 = 0.8, pS1_T0 = 0.9,
 #'  RR_UY_T1 = 2, RR_UY_T0 = 2, RR_SU_11 = 1.7, RR_SU_00 = 1.5,
 #'  RR_SU_10 = 1.7, RR_SU_01 = 1.5)
 #'
 #' # Example for risk difference in the total population.
 #' sharpbound(whichEst = "RD_tot", pY1_T1_S1 = 0.05, pY1_T0_S1 = 0.01,
+#'  pT1_S1 = 0.2, pT0_S1 = 0.1, pS1_T1 = 0.8, pS1_T0 = 0.9,
 #'  RR_UY_T1 = 2, RR_UY_T0 = 2, RR_SU_11 = 1.7, RR_SU_00 = 1.5,
 #'  RR_SU_10 = 1.7, RR_SU_01 = 1.5)
 #'
 #' # Example for relative risk in the subpopulation.
 #' sharpbound(whichEst = "RR_sub", pY1_T1_S1 = 0.05, pY1_T0_S1 = 0.01,
-#'  RR_UY_S1 = 2.71, RR_TU_1 = 2.33, RR_TU_0 = 2.33)
+#'  pT1_S1 = 0.2, pT0_S1 = 0.1, RR_UY_S1 = 2.71, RR_TU_1 = 2.33, RR_TU_0 = 2.33)
 #'
 #' # Example for risk difference in the subpopulation.
 #' sharpbound(whichEst = "RD_sub", pY1_T1_S1 = 0.05, pY1_T0_S1 = 0.01,
-#'  RR_UY_S1 = 2.71, RR_TU_1 = 2.33, RR_TU_0 = 2.33)
+#'  pT1_S1 = 0.2, pT0_S1 = 0.1 RR_UY_S1 = 2.71, RR_TU_1 = 2.33, RR_TU_0 = 2.33)
 #'  
 #'
 #' @references  Zetterstrom S, Sjölander A, Waernbaum I. "Investigations of sharp bounds 
