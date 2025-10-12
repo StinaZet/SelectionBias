@@ -288,8 +288,8 @@ As before in the zika example, the causal estimand is the relative risk in the
 total population, `whichEst = "RR_tot"`. The sensitivity parameters are
 $RR_{UY|T=1}=1.94$, $RR_{UY|T=0}=2.71$, $RR_{SU|11}=1.56$, $RR_{SU|00}=1.71$,
 $RR_{SU|10}=2.00$, and $RR_{SU|01}=1.80$, calculated above in 
-`sensitivityparametersM()`, which gives a lower SV bound equal to XXX and a 
-higher SV bound equal to XXX.
+`sensitivityparametersM()`, which gives a lower SV bound equal to 43.59 and a 
+higher SV bound equal to 131.14.
 
 
 ## `SVboundsharp()`

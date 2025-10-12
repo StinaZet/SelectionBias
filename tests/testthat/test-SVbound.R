@@ -125,4 +125,49 @@ test_that("SVbound throws an error if the input takes on incorrect values.", {
 
 ##########################################################################################################################################
 
+test_that("SVbound() works with both direct and sensitivityparametersM() input", {
+  
+  # Example model setup (adapted from your documentation)
+  V <- matrix(c(1, 0, 0.85, 0.15), ncol = 2)
+  U <- matrix(c(1, 0, 0.5, 0.5), ncol = 2)
+  Tr <- c(-6.2, 1.75)
+  Y <- c(-5.2, 5.0, -1.0)
+  S <- matrix(c(1.2, 2.2, 0.0, 0.5, 2.0, -2.75, -4.0, 0.0), ncol = 4)
+  probT1 <- 0.286
+  probT0 <- 0.004
+  
+  # Run sensitivity parameter computation
+  sensval <- sensitivityparametersM(
+    whichEst = "RR_sub", whichBound = "SV",
+    Vval = V, Uval = U, Tcoef = Tr, Ycoef = Y, Scoef = S,
+    Mmodel = "L", pY1_T1_S1 = probT1, pY1_T0_S1 = probT0
+  )
+  
+  # Ensure the object has the expected class
+  expect_s3_class(sensval, "sensparams")
+  
+  # Convert to list for reference comparison
+  senslist <- as.list(sensval)
+  
+  # Compute SV bound using manual parameter input
+  res_manual <- SVbound(
+    whichEst = "RR_sub",
+    pY1_T1_S1 = probT1, pY1_T0_S1 = probT0,
+    RR_UY_S1 = senslist$value[3],
+    RR_TU_1  = senslist$value[4],
+    RR_TU_0  = senslist$value[5]
+  )
+  
+  # Compute SV bound directly from sensparams object
+  res_auto <- SVbound(
+    sens = sensval,
+    whichEst = "RR_sub",
+    pY1_T1_S1 = probT1,
+    pY1_T0_S1 = probT0
+  )
+  
+  # Compare the two outputs
+  expect_equal(res_auto, res_manual, tolerance = 1e-10)
+})
+
 
