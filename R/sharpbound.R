@@ -63,13 +63,13 @@
 #' @examples
 #' # Example for relative risk in the total population.
 #' sharpbound(whichEst = "RR_tot", pY1_T1_S1 = 0.05, pY1_T0_S1 = 0.01,
-#'  pS1_T1 = 0.8, pS1_T0 = 0.9, RR_UY_T1 = 2, RR_UY_T0 = 2, RR_SU_11 = 1.7, 
-#'  RR_SU_00 = 1.5, RR_SU_10 = 1.7, RR_SU_01 = 1.5)
+#'  pS1_T1 = 0.2, pS1_T0 = 0.7, RR_UY_T1 = 2, RR_UY_T0 = 2, RR_SU_11 = 1.7, 
+#'  RR_SU_00 = 1.5, RR_SU_10 = 2.1, RR_SU_01 = 2.3)
 #'
 #' # Example for risk difference in the total population.
 #' sharpbound(whichEst = "RD_tot", pY1_T1_S1 = 0.05, pY1_T0_S1 = 0.01,
-#'  pS1_T1 = 0.8, pS1_T0 = 0.9, RR_UY_T1 = 2, RR_UY_T0 = 2, RR_SU_11 = 1.7, 
-#'  RR_SU_00 = 1.5, RR_SU_10 = 1.7, RR_SU_01 = 1.5)
+#'  pS1_T1 = 0.2, pS1_T0 = 0.7, RR_UY_T1 = 2, RR_UY_T0 = 2, RR_SU_11 = 1.7, 
+#'  RR_SU_00 = 1.5, RR_SU_10 = 2.1, RR_SU_01 = 2.3)
 #'
 #' # Example for relative risk in the subpopulation.
 #' sharpbound(whichEst = "RR_sub", pY1_T1_S1 = 0.05, pY1_T0_S1 = 0.01,
@@ -172,6 +172,9 @@ sharpbound <- function(whichEst, sens = NULL, pY1_T1_S1, pY1_T0_S1, pT1_S1 = NUL
       stop("When the total population is of interest, RR_UY_T1, RR_UY_T0,
            RR_SU_11, RR_SU_00, RR_SU_10, and RR_SU_01 cannot be equal to NULL." )
     
+    if(is.null(pS1_T1) & is.null(pS1_T0))
+      stop("P(I_S=1|T=1) and P(I_S=1|T=0) cannot be NULL when the total population is of interest. If thery are unknown, they can be set to 0 for conservative bounds.") 
+    
     # Check if the sensitivity parameters are valid.
     if(RR_UY_T1 < 1 | RR_UY_T0 < 1 | RR_SU_11 < 1 | RR_SU_00 < 1 | RR_SU_10 < 1 | RR_SU_01 < 1)
       stop("All sensitivity parameters must be greater than or equal to 1.")
@@ -191,7 +194,6 @@ sharpbound <- function(whichEst, sens = NULL, pY1_T1_S1, pY1_T0_S1, pT1_S1 = NUL
     # Sharp bound for RR in tot pop.
     lowerboundRRtot = round((lower_pY1_T1 / upper_pY1_T0), 2)
     upperboundRRtot = round((upper_pY1_T1 / lower_pY1_T0), 2)
-    
     
     # Sharp bound for RD in tot pop.
     lowerboundRDtot = round((lower_pY1_T1 - upper_pY1_T0), 2)
@@ -213,6 +215,9 @@ sharpbound <- function(whichEst, sens = NULL, pY1_T1_S1, pY1_T0_S1, pT1_S1 = NUL
     if(is.null(RR_UY_S1) | is.null(RR_TU_1 ) | is.null(RR_TU_0))
       stop("When the subpopulation is of interest, RR_UY_S1, RR_TU_1, and RR_TU_0 cannot be equal to NULL." )
     
+    if(is.null(pT1_S1) & is.null(pT0_S1))
+      stop("P(T=1|I_S=1) and P(T=0|I_S=1) cannot be NULL when the subpopulation is of interest.") 
+    
     # Check if the sensitivity parameters are valid.
     if(RR_UY_S1 < 1 | RR_TU_1 < 1 | RR_TU_0 < 1)
       stop("All sensitivity parameters must be greater than or equal to 1.")
@@ -222,14 +227,14 @@ sharpbound <- function(whichEst, sens = NULL, pY1_T1_S1, pY1_T0_S1, pT1_S1 = NUL
     BF0 = (RR_UY_S1 * RR_TU_0) / (RR_UY_S1 + RR_TU_0 - 1)
     
     lower_pY11_S1 = pY1_T1_S1 * (pT1_S1 + pT0_S1 / BF1) 
-    upper_pY11_S1 = pY1_T1_S1 * (pT1_S1 + pT0_S1 * min(BF0, 1 / pY1_T1_S1))
+    upper_pY11_S1 = pY1_T1_S1 * (pT1_S1 + pT0_S1 * min(BF0, (1 / pY1_T1_S1)))
     
     lower_pY01_S1 = pY1_T0_S1 * (pT0_S1 + pT1_S1 * BF0) 
-    upper_pY01_S1 = pY1_T0_S1 * (pT0_S1 + pT1_S1 * min(BF1, 1 / pY1_T0_S1))
+    upper_pY01_S1 = pY1_T0_S1 * (pT0_S1 + pT1_S1 * min(BF1, (1 / pY1_T0_S1)))
     
     # Sharp bound for RR in subpop.
-    lowerboundRRs = round(lower_pY11_S1 / upper_pY01_S1, 2)
-    upperboundRRs = round(upper_pY11_S1 / lower_pY01_S1, 2)
+    lowerboundRRs = round((lower_pY11_S1 / upper_pY01_S1), 2)
+    upperboundRRs = round((upper_pY11_S1 / lower_pY01_S1), 2)
     
     # Sharp bound for RD in subpop.
     lowerboundRDs = round((lower_pY11_S1 - upper_pY01_S1), 2)

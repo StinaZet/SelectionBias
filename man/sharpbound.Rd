@@ -2,7 +2,7 @@
 % Please edit documentation in R/sharpbound.R
 \name{sharpbound}
 \alias{sharpbound}
-\title{Smith and VanderWeele bound}
+\title{Sharp bound}
 \usage{
 sharpbound(
   whichEst,
@@ -105,13 +105,13 @@ from \code{sensitivityparametersM()}.
 \examples{
 # Example for relative risk in the total population.
 sharpbound(whichEst = "RR_tot", pY1_T1_S1 = 0.05, pY1_T0_S1 = 0.01,
- pS1_T1 = 0.8, pS1_T0 = 0.9, RR_UY_T1 = 2, RR_UY_T0 = 2, RR_SU_11 = 1.7, 
- RR_SU_00 = 1.5, RR_SU_10 = 1.7, RR_SU_01 = 1.5)
+ pS1_T1 = 0.2, pS1_T0 = 0.7, RR_UY_T1 = 2, RR_UY_T0 = 2, RR_SU_11 = 1.7, 
+ RR_SU_00 = 1.5, RR_SU_10 = 2.1, RR_SU_01 = 2.3)
 
 # Example for risk difference in the total population.
 sharpbound(whichEst = "RD_tot", pY1_T1_S1 = 0.05, pY1_T0_S1 = 0.01,
- pS1_T1 = 0.8, pS1_T0 = 0.9, RR_UY_T1 = 2, RR_UY_T0 = 2, RR_SU_11 = 1.7, 
- RR_SU_00 = 1.5, RR_SU_10 = 1.7, RR_SU_01 = 1.5)
+ pS1_T1 = 0.2, pS1_T0 = 0.7, RR_UY_T1 = 2, RR_UY_T0 = 2, RR_SU_11 = 1.7, 
+ RR_SU_00 = 1.5, RR_SU_10 = 2.1, RR_SU_01 = 2.3)
 
 # Example for relative risk in the subpopulation.
 sharpbound(whichEst = "RR_sub", pY1_T1_S1 = 0.05, pY1_T0_S1 = 0.01,

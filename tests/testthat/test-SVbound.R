@@ -127,7 +127,7 @@ test_that("SVbound throws an error if the input takes on incorrect values.", {
 
 test_that("SVbound() works with both direct and sensitivityparametersM() input", {
   
-  # Example model setup (adapted from your documentation)
+  # Example model setup
   V <- matrix(c(1, 0, 0.85, 0.15), ncol = 2)
   U <- matrix(c(1, 0, 0.5, 0.5), ncol = 2)
   Tr <- c(-6.2, 1.75)
@@ -136,7 +136,7 @@ test_that("SVbound() works with both direct and sensitivityparametersM() input",
   probT1 <- 0.286
   probT0 <- 0.004
   
-  # Run sensitivity parameter computation
+  # Run sensitivity parameter computation for subpopulation.
   sensval <- sensitivityparametersM(
     whichEst = "RR_sub", whichBound = "SV",
     Vval = V, Uval = U, Tcoef = Tr, Ycoef = Y, Scoef = S,
@@ -149,7 +149,7 @@ test_that("SVbound() works with both direct and sensitivityparametersM() input",
   # Convert to list for reference comparison
   senslist <- as.list(sensval)
   
-  # Compute SV bound using manual parameter input
+  # Compute SV bound using manual parameter input for the subpopulation.
   res_manual <- SVbound(
     whichEst = "RR_sub",
     pY1_T1_S1 = probT1, pY1_T0_S1 = probT0,
@@ -158,7 +158,7 @@ test_that("SVbound() works with both direct and sensitivityparametersM() input",
     RR_TU_0  = senslist$value[5]
   )
   
-  # Compute SV bound directly from sensparams object
+  # Compute SV bound directly from sensparams object for the subpopulation
   res_auto <- SVbound(
     sens = sensval,
     whichEst = "RR_sub",
@@ -168,6 +168,42 @@ test_that("SVbound() works with both direct and sensitivityparametersM() input",
   
   # Compare the two outputs
   expect_equal(res_auto, res_manual, tolerance = 1e-10)
+  
+  
+  # Run sensitivity parameter computation for total population.
+  sensvalTot <- sensitivityparametersM(
+    whichEst = "RR_tot", whichBound = "SV",
+    Vval = V, Uval = U, Tcoef = Tr, Ycoef = Y, Scoef = S,
+    Mmodel = "L", pY1_T1_S1 = probT1, pY1_T0_S1 = probT0
+  )
+  
+  # Ensure the object has the expected class
+  expect_s3_class(sensvalTot, "sensparams")
+  
+  # Convert to list for reference comparison
+  senslistTot <- as.list(sensvalTot)
+  
+  # Compute SV bound using manual parameter input for the total population.
+  res_manualTot <- SVbound(
+    whichEst = "RR_tot",
+    pY1_T1_S1 = probT1, pY1_T0_S1 = probT0,
+    RR_UY_T1 = senslistTot$value[5], RR_UY_T0 = senslistTot$value[6],
+    RR_SU_11 = senslistTot$value[7], RR_SU_00 = senslistTot$value[8],
+    RR_SU_10 = senslistTot$value[9], RR_SU_01 = senslistTot$value[10]
+  )
+  
+  # Compute SV bound directly from sensparams object for the total population
+  res_autoTot <- SVbound(
+    sens = sensvalTot,
+    whichEst = "RR_tot",
+    pY1_T1_S1 = probT1,
+    pY1_T0_S1 = probT0
+  )
+  
+  # Compare the two outputs
+  expect_equal(res_autoTot, res_manualTot, tolerance = 1e-10)
+  
+  
 })
 
 

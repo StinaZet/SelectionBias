@@ -103,13 +103,13 @@ from \code{sensitivityparametersM()}.
 # the total population.
 SVbound(whichEst = "RR_tot", pY1_T1_S1 = 0.05, pY1_T0_S1 = 0.01,
  RR_UY_T1 = 2, RR_UY_T0 = 2, RR_SU_11 = 1.7, RR_SU_00 = 1.5,
- RR_SU_10 = 1.7, RR_SU_01 = 1.5)
+ RR_SU_10 = 2.1, RR_SU_01 = 2.3)
  
 # Example specifying the sensitivity parameters manually. Risk difference in
 # the total population.
 SVbound(whichEst = "RD_tot", pY1_T1_S1 = 0.05, pY1_T0_S1 = 0.01,
  RR_UY_T1 = 2, RR_UY_T0 = 2, RR_SU_11 = 1.7, RR_SU_00 = 1.5,
- RR_SU_10 = 1.7, RR_SU_01 = 1.5)
+ RR_SU_10 = 2.1, RR_SU_01 = 2.3)
 
 # Example specifying the sensitivity parameters manually. Relative risk in
 # the subpopulation. 
