@@ -8,22 +8,22 @@ test_that("BFs are equal to 1 when no collider is present.", {
   S = matrix(c(1, 1, 1, 0), nrow = 1, byrow = TRUE)
 
   # BF_11 should equal 1.
-  expect_equal(round(as.numeric(sensitivityparametersM("RR_tot", "SV", V, U, Tr, Y, S, "P", 0.534, 0.534)[1, 2]), 4), 1)
+  expect_equal(round(as.numeric(sensitivityparametersM("RR_tot", "SV", V, U, Tr, Y, S, "P", 0.534, 0.534)[["value"]][1]), 4), 1)
 
   # BF_00 should equal 1.
-  expect_equal(round(as.numeric(sensitivityparametersM("RR_tot", "SV", V, U, Tr, Y, S, "P", 0.534, 0.534)[2, 2]), 4), 1)
+  expect_equal(round(as.numeric(sensitivityparametersM("RR_tot", "SV", V, U, Tr, Y, S, "P", 0.534, 0.534)[["value"]][2]), 4), 1)
   
   # BF_10 should equal 1.
-  expect_equal(round(as.numeric(sensitivityparametersM("RR_tot", "SV", V, U, Tr, Y, S, "P", 0.534, 0.534)[3, 2]), 4), 1)
+  expect_equal(round(as.numeric(sensitivityparametersM("RR_tot", "SV", V, U, Tr, Y, S, "P", 0.534, 0.534)[["value"]][3]), 4), 1)
   
   # BF_01 should equal 1.
-  expect_equal(round(as.numeric(sensitivityparametersM("RR_tot", "SV", V, U, Tr, Y, S, "P", 0.534, 0.534)[4, 2]), 4), 1)
+  expect_equal(round(as.numeric(sensitivityparametersM("RR_tot", "SV", V, U, Tr, Y, S, "P", 0.534, 0.534)[["value"]][4]), 4), 1)
 
   # BF_1 should equal 1.
-  expect_equal(round(as.numeric(sensitivityparametersM("RR_sub", "SV", V, U, Tr, Y, S, "P", 0.534, 0.534)[1, 2]), 4), 1)
+  expect_equal(round(as.numeric(sensitivityparametersM("RR_sub", "SV", V, U, Tr, Y, S, "P", 0.534, 0.534)[["value"]][1]), 4), 1)
   
   # BF_0 should equal 1.
-  expect_equal(round(as.numeric(sensitivityparametersM("RR_sub", "SV", V, U, Tr, Y, S, "P", 0.534, 0.534)[2, 2]), 4), 1)
+  expect_equal(round(as.numeric(sensitivityparametersM("RR_sub", "SV", V, U, Tr, Y, S, "P", 0.534, 0.534)[["value"]][2]), 4), 1)
 })
 
 ##########################################################################################################################################
@@ -36,13 +36,13 @@ test_that("BFs take specific values with one selection variable and U and V are 
   S = matrix(c(1, 1, 1, 1), nrow = 1, byrow = TRUE)
 
   # BF_01 should equal 1.1363.
-  expect_equal(round(as.numeric(sensitivityparametersM("RR_tot", "SV", V, U, Tr, Y, S, "P", 0.979, 0.857)[4, 2]), 4), 1.1363)
+  expect_equal(round(as.numeric(sensitivityparametersM("RR_tot", "SV", V, U, Tr, Y, S, "P", 0.979, 0.857)[["value"]][4]), 4), 1.1363)
 
   # BF_10 should equal 1.0021.
-  expect_equal(round(as.numeric(sensitivityparametersM("RR_tot", "SV", V, U, Tr, Y, S, "P", 0.979, 0.857)[3, 2]), 4), 1.0021)
+  expect_equal(round(as.numeric(sensitivityparametersM("RR_tot", "SV", V, U, Tr, Y, S, "P", 0.979, 0.857)[["value"]][3]), 4), 1.0021)
 
   # BF_0 should equal 1.0153.
-  expect_equal(round(as.numeric(sensitivityparametersM("RR_sub", "SV", V, U, Tr, Y, S, "P", 0.979, 0.857)[2, 2]), 4), 1.0153)
+  expect_equal(round(as.numeric(sensitivityparametersM("RR_sub", "SV", V, U, Tr, Y, S, "P", 0.979, 0.857)[["value"]][2]), 4), 1.0153)
 })
 
 ##########################################################################################################################################
@@ -56,13 +56,13 @@ test_that("BFs take specific values with two selection variables and U and V are
   S = matrix(c(0.1, 0.3, -0.2, 0.3, -0.2, 0.1, -0.3, 0.5), nrow = 2, byrow = TRUE)
 
   # BF_11 should equal 1.25.
-  expect_equal(round(as.numeric(sensitivityparametersM("RR_tot", "SV", V, U, Tr, Y, S, "P", 0.326, 0.171)[1, 2]), 2), 1.25)
+  expect_equal(round(as.numeric(sensitivityparametersM("RR_tot", "SV", V, U, Tr, Y, S, "P", 0.326, 0.171)[["value"]][1]), 2), 1.25)
 
   # BF_00 should equal 1.76.
-  expect_equal(round(as.numeric(sensitivityparametersM("RR_tot", "SV", V, U, Tr, Y, S, "P", 0.326, 0.171)[2, 2]), 2), 1.76)
+  expect_equal(round(as.numeric(sensitivityparametersM("RR_tot", "SV", V, U, Tr, Y, S, "P", 0.326, 0.171)[["value"]][2]), 2), 1.76)
 
   # BF_1 should equal 1.29.
-  expect_equal(round(as.numeric(sensitivityparametersM("RR_sub", "SV", V, U, Tr, Y, S, "P", 0.326, 0.171)[1, 2]), 2), 1.29)
+  expect_equal(round(as.numeric(sensitivityparametersM("RR_sub", "SV", V, U, Tr, Y, S, "P", 0.326, 0.171)[["value"]][1]), 2), 1.29)
 })
 
 ##########################################################################################################################################
@@ -187,12 +187,12 @@ test_that("GAF parameters are equal when there is no influence of T and U on Y."
   S = matrix(c(1, 1, 1, 0), nrow = 1, byrow = TRUE)
 
   # m_T should equal M_T.
-  expect_equal(round(as.numeric(sensitivityparametersM("RR_tot", "GAF", V, U, Tr, Y, S, "P", 0.534, 0.534)[1, 2]), 4),
-               round(as.numeric(sensitivityparametersM("RR_tot", "GAF", V, U, Tr, Y, S, "P", 0.534, 0.534)[2, 2]), 4))
+  expect_equal(round(as.numeric(sensitivityparametersM("RR_tot", "GAF", V, U, Tr, Y, S, "P", 0.534, 0.534)[["value"]][1]), 4),
+               round(as.numeric(sensitivityparametersM("RR_tot", "GAF", V, U, Tr, Y, S, "P", 0.534, 0.534)[["value"]][2]), 4))
 
   # m_S should equal M_S.
-  expect_equal(round(as.numeric(sensitivityparametersM("RR_sub", "GAF", V, U, Tr, Y, S, "P", 0.534, 0.534)[1, 2]), 4),
-               round(as.numeric(sensitivityparametersM("RR_sub", "GAF", V, U, Tr, Y, S, "P", 0.534, 0.534)[2, 2]), 4))
+  expect_equal(round(as.numeric(sensitivityparametersM("RR_sub", "GAF", V, U, Tr, Y, S, "P", 0.534, 0.534)[["value"]][1]), 4),
+               round(as.numeric(sensitivityparametersM("RR_sub", "GAF", V, U, Tr, Y, S, "P", 0.534, 0.534)[["value"]][2]), 4))
 
 })
 
@@ -207,16 +207,16 @@ test_that("GAF parameters take specific values with two selection variables and 
   S = matrix(c(0.1, 0.3, -0.2, 0.3, -0.2, 0.1, -0.3, 0.5), nrow = 2, byrow = TRUE)
 
   # m_S should equal 0.1587.
-  expect_equal(round(as.numeric(sensitivityparametersM("RR_sub", "GAF", V, U, Tr, Y, S, "P", 0.326, 0.171)[1, 2]), 4), 0.1587)
+  expect_equal(round(as.numeric(sensitivityparametersM("RR_sub", "GAF", V, U, Tr, Y, S, "P", 0.326, 0.171)[["value"]][1]), 4), 0.1587)
 
   # M_S should equal 0.5.
-  expect_equal(round(as.numeric(sensitivityparametersM("RR_sub", "GAF", V, U, Tr, Y, S, "P", 0.326, 0.171)[2, 2]), 1), 0.5)
+  expect_equal(round(as.numeric(sensitivityparametersM("RR_sub", "GAF", V, U, Tr, Y, S, "P", 0.326, 0.171)[["value"]][2]), 1), 0.5)
 
   # m_T should equal 0.1587.
-  expect_equal(round(as.numeric(sensitivityparametersM("RR_tot", "GAF", V, U, Tr, Y, S, "P", 0.326, 0.171)[1, 2]), 4), 0.1587)
+  expect_equal(round(as.numeric(sensitivityparametersM("RR_tot", "GAF", V, U, Tr, Y, S, "P", 0.326, 0.171)[["value"]][1]), 4), 0.1587)
 
   # M_T should equal 0.5.
-  expect_equal(round(as.numeric(sensitivityparametersM("RR_tot", "GAF", V, U, Tr, Y, S, "P", 0.326, 0.171)[2, 2]), 1), 0.5)
+  expect_equal(round(as.numeric(sensitivityparametersM("RR_tot", "GAF", V, U, Tr, Y, S, "P", 0.326, 0.171)[["value"]][2]), 1), 0.5)
 })
 
 ##########################################################################################################################################

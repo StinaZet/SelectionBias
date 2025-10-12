@@ -62,8 +62,7 @@ structure. If \code{"P"}, the probit model is used. If \code{"L"}, the logit mod
 used.}
 }
 \value{
-A list containing the sensitivity parameters and, for the SV bound,
-an indicator if the treatment has been reversed.
+A list containing the sensitivity parameters.
 }
 \description{
 \code{sensitivityparametersM()} returns a list with the sensitivity parameters

@@ -199,30 +199,33 @@ sensitivityparametersM <- function(whichEst, whichBound, Vval, Uval, Tcoef, Ycoe
     if(whichEst == "RR_tot" | whichEst == "RD_tot")
     {
       heading = c("m_T", "M_T")
-      values = list(GAFpar[1], GAFpar[2])
+      values = c(GAFpar[1], GAFpar[2])
     }else{
       heading = c("m_S", "M_S")
-      values = list(GAFpar[1], GAFpar[2])
+      values = c(GAFpar[1], GAFpar[2])
     }
   }else{
     if(whichEst == "RR_tot"){
       heading = c("BF_11", "BF_00", "BF_10", "BF_01", "RR_UY|T=1", "RR_UY|T=0", "RR_SU|11", "RR_SU|00", "RR_SU_10", "RR_SU_01")
-      values = list(SVbound[1], SVbound[2], SVbound[3], SVbound[4], SVbound[5], SVbound[6], SVbound[7], SVbound[8], SVbound[9], SVbound[10])
+      values = c(SVbound[1], SVbound[2], SVbound[3], SVbound[4], SVbound[5], SVbound[6], SVbound[7], SVbound[8], SVbound[9], SVbound[10])
     }else if(whichEst == "RD_tot"){
       heading = c("BF_11", "BF_00", "BF_10", "BF_01", "RR_UY|T=1", "RR_UY|T=0", "RR_SU|11", "RR_SU|00", "RR_SU_10", "RR_SU_01",
                   "P(Y=1|T=1,I_S=1)", "P(Y=1|T=0,I_S=1)")
-      values = list(SVbound[1], SVbound[2], SVbound[3], SVbound[4], SVbound[5], SVbound[6],
+      values = c(SVbound[1], SVbound[2], SVbound[3], SVbound[4], SVbound[5], SVbound[6],
                     SVbound[7], SVbound[8], SVbound[9], SVbound[10],SVbound[11], SVbound[12])
     }else if(whichEst == "RR_sub"){
       heading = c("BF_1", "BF_0", "RR_UY|S=1", "RR_TU|1", "RR_TU|0")
-      values = list(SVbound[1], SVbound[2], SVbound[3], SVbound[4], SVbound[5])
+      values = c(SVbound[1], SVbound[2], SVbound[3], SVbound[4], SVbound[5])
     }else{
       heading = c("BF_1", "BF_0", "RR_UY|S=1", "RR_TU|1", "RR_TU|0", "P(Y=1|T=1,I_S=1)", "P(Y=1|T=0,I_S=1)")
-      values = list(SVbound[1], SVbound[2], SVbound[3], SVbound[4], SVbound[5], SVbound[6], SVbound[7])
+      values = c(SVbound[1], SVbound[2], SVbound[3], SVbound[4], SVbound[5], SVbound[6], SVbound[7])
     }
   }
 
-  returnDat = matrix(cbind(heading, values), ncol = 2)
+  
+  returnDat = structure(data.frame(parameter = heading, value = values), class = "sensparams")
+  
+  #returnDat = matrix(cbind(heading, values), ncol = 2)
   return(returnDat)
 
 }

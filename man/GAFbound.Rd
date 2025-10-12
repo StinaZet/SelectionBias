@@ -4,7 +4,7 @@
 \alias{GAFbound}
 \title{Generalized assumption-free bound}
 \usage{
-GAFbound(whichEst, M, m, outcome, treatment, selection = NULL)
+GAFbound(whichEst, sens = NULL, M, m, outcome, treatment, selection = NULL)
 }
 \arguments{
 \item{whichEst}{Input string. Defining the causal estimand of interest.
@@ -13,11 +13,17 @@ population: \code{"RR_tot"}, (2) Risk difference in the total population:
 \code{"RD_tot"}, (3) Relative risk in the subpopulation: \code{"RR_sub"}, (4) Risk
 difference in the subpopulation: \code{"RD_sub"}.}
 
-\item{M}{Input value. Sensitivity parameter. Must be between 0 and 1, larger
-than m and larger than max_t P(Y=1|T=t,I_s=1).}
+\item{sens}{Possible method to input sensitivity parameters. \code{sens} can
+be the output from sensitivityparametersM(), a data.frame with columns
+'parameter' and 'value', or a name list with correct names (e.g.
+\code{"RR_UY_T1"},  \code{"RR_UY_T0"}, etc.). If not supplied, parameters can be
+entered manually as specified below.}
 
-\item{m}{Input value. Sensitivity parameter. Must be between 0 and 1, smaller
-than M and smaller than min_t P(Y=1|T=t,I_s=1).}
+\item{M}{Possible method to input sensitivity parameter. Must be between 0
+and 1, larger than m and smaller than max_t P(Y=1|T=t,I_s=1).}
+
+\item{m}{Possible method to input sensitivity parameter. Must be between 0
+and 1, smaller than M and larger than min_t P(Y=1|T=t,I_s=1).}
 
 \item{outcome}{Input vector. A binary outcome variable. Either the data
 vector (length>=3) or two conditional outcome probabilities with

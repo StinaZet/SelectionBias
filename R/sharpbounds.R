@@ -10,6 +10,11 @@
 #'   population: `"RR_tot"`, (2) Risk difference in the total population:
 #'   `"RD_tot"`, (3) Relative risk in the subpopulation: `"RR_sub"`, (4) Risk
 #'   difference in the subpopulation: `"RD_sub"`.
+#' @param sens Possible method to input sensitivity parameters. `sens` can 
+#'   be the output from sensitivityparametersM(), a data.frame with columns 
+#'   'parameter' and 'value', or a name list with correct names (e.g. 
+#'   `"RR_UY_T1"`,  `"RR_UY_T0"`, etc.). If not supplied, parameters can be 
+#'   entered manually as specified below.
 #' @param pY1_T1_S1 Input value. The probability P(Y=1|T=1,I_S=1). Must be
 #'   between 0 and 1.
 #' @param pY1_T0_S1 Input value. The probability P(Y=1|T=0,I_S=1). Must be
@@ -24,25 +29,34 @@
 #' @param pS1_T0 Input value. The probability P(I_S=1|T=0). Must be
 #'   between 0 and 1. Can be set to 0 if the value is unknown. Only needed
 #'   for the causal estimands in the total population.
-#' @param RR_UY_T1 Input value. The sensitivity parameter RR_UY|T=1. Must be
-#'   greater than or equal to 1. Used in the bounds for the total population.
-#' @param RR_UY_T0 Input value. The sensitivity parameter RR_UY|T=0. Must be
-#'   greater than or equal to 1. Used in the bounds for the total population.
-#' @param RR_SU_11 Input value. The sensitivity parameter RR_SU|11. Must be
-#'   greater than or equal to 1. Used in the bounds for the total population.
-#' @param RR_SU_00 Input value. The sensitivity parameter RR_SU|00. Must be
-#'   greater than or equal to 1. Used in the bounds for the total population.
-#' @param RR_SU_10 Input value. The sensitivity parameter RR_SU|10. Must be
-#'   greater than or equal to 1. Used in the bounds for the total population.
-#' @param RR_SU_01 Input value. The sensitivity parameter RR_SU|01. Must be
-#'   greater than or equal to 1. Used in the bounds for the total population.
-#' @param RR_UY_S1 Input value. The sensitivity parameter RR_UY|S=1. Must be
-#'   greater than or equal to 1. Used in the bounds for the subpopulation.
-#' @param RR_TU_1 Input value. The sensitivity parameter RR_TU|1. Must be
-#'   greater than or equal to 1. Used in the bounds for the subpopulation.
-#' @param RR_TU_0 Input value. The sensitivity parameter RR_TU|0. Must be
-#'   greater than or equal to 1. Used in the bounds for the subpopulation.
-#'
+#' @param RR_UY_T1 Possible method to input sensitivity parameter. 
+#'   The sensitivity parameter RR_UY|T=1. Must be greater than or equal to 1. 
+#'   Used in the bounds for the total population.
+#' @param RR_UY_T0 Possible method to input sensitivity parameter. 
+#'   The sensitivity parameter RR_UY|T=0. Must be greater than or equal to 1. 
+#'   Used in the bounds for the total population.
+#' @param RR_SU_11 Possible method to input sensitivity parameter. 
+#'   The sensitivity parameter RR_SU|11. Must be greater than or equal to 1. 
+#'   Used in the bounds for the total population.
+#' @param RR_SU_00 Possible method to input sensitivity parameter. 
+#'   The sensitivity parameter RR_SU|00. Must be greater than or equal to 1. 
+#'   Used in the bounds for the total population.
+#' @param RR_SU_10 Possible method to input sensitivity parameter. 
+#'   The sensitivity parameter RR_SU|10. Must be greater than or equal to 1. 
+#'   Used in the bounds for the total population.
+#' @param RR_SU_01 Possible method to input sensitivity parameter. 
+#'   The sensitivity parameter RR_SU|01. Must be greater than or equal to 1. 
+#'   Used in the bounds for the total population.
+#' @param RR_UY_S1 Possible method to input sensitivity parameter. 
+#'   The sensitivity parameter RR_UY|S=1. Must be greater than or equal to 1. 
+#'   Used in the bounds for the subpopulation.
+#' @param RR_TU_1 Possible method to input sensitivity parameter. 
+#'   The sensitivity parameter RR_TU|1. Must be greater than or equal to 1. 
+#'   Used in the bounds for the subpopulation.
+#' @param RR_TU_0 Possible method to input sensitivity parameter. 
+#'   The sensitivity parameter RR_TU|0. Must be greater than or equal to 1. 
+#'   Used in the bounds for the subpopulation.
+#'   
 #' @return A list containing the sharp lower and upper bounds.
 #' @export
 #'
@@ -71,12 +85,29 @@
 #'   Research (2025).
 #'
 #'
-sharpbound <- function(whichEst, pY1_T1_S1, pY1_T0_S1, pT1_S1 = NULL, 
+sharpbound <- function(whichEst, sens = NULL, pY1_T1_S1, pY1_T0_S1, pT1_S1 = NULL, 
                        pT0_S1 = NULL, pS1_T1 = NULL, pS1_T0 = NULL,
                        RR_UY_T1 = NULL, RR_UY_T0 = NULL, RR_SU_11 = NULL,
                        RR_SU_00 = NULL, RR_SU_10 = NULL, RR_SU_01 = NULL,
                        RR_UY_S1 = NULL, RR_TU_1 = NULL, RR_TU_0 = NULL)
 {
+  
+  if (!is.null(sens)) {
+    # Case 1: Output from sensitivityparametersM()
+    if (inherits(sens, "sensparams")) {
+      params <- stats::setNames(as.numeric(sens$value), sens$parameter)
+      # Case 2: Data frame with columns 'parameter' and 'value'
+    } else if (is.data.frame(sens)) {
+      params <- stats::setNames(as.numeric(sens$value), sens$parameter)
+      # Case 3: Named list with correct names
+    } else if (is.list(sens)) {
+      params <- unlist(sens)
+    } else {
+      stop("'sens' must be a named list (with correct names), data.frame (with columns 'parameter' and 'value'), or 'sensparams' object.")
+    }
+  }
+  
+  
   # Check if the estimand is one of the four "RR_tot", "RD_tot", "RR_sub", "RD_sub".
   if(whichEst != "RR_tot" & whichEst != "RD_tot" & whichEst != "RR_sub" & whichEst != "RD_sub")
     stop('The estimand must be "RR_tot", "RD_tot", "RR_sub" or "RD_sub".')
@@ -109,6 +140,17 @@ sharpbound <- function(whichEst, pY1_T1_S1, pY1_T0_S1, pT1_S1 = NULL,
   # Calculations for the total population.
   if(whichEst == "RR_tot" | whichEst == "RD_tot")
   {
+    # Extracting the sensitivity parameters from the input list.
+    if (!is.null(sens))
+    {
+      RR_UY_T1 = params[["RR_UY|T=1"]]
+      RR_UY_T0 = params[["RR_UY|T=0"]]
+      RR_SU_11 = params[["RR_SU|11"]]
+      RR_SU_00 = params[["RR_SU|00"]]
+      RR_SU_10 = params[["RR_SU|10"]]
+      RR_SU_01 = params[["RR_SU|01"]]
+    }
+    
     # Check if the correct sensitivity parameters are specified.
     if(is.null(RR_UY_T1) | is.null(RR_UY_T0) | is.null(RR_SU_11) | is.null(RR_SU_00) | is.null(RR_SU_10) | is.null(RR_SU_01))
       stop("When the total population is of interest, RR_UY_T1, RR_UY_T0,
@@ -141,7 +183,16 @@ sharpbound <- function(whichEst, pY1_T1_S1, pY1_T0_S1, pT1_S1 = NULL,
     
     
   }else
-  {
+  { # Calculations for the subpopulation.
+    if (!is.null(sens)) 
+    {
+      # Extracting the sensitivity parameters from the input list.
+      RR_UY_S1 = params[["RR_UY|S=1"]]
+      RR_TU_1 = params[["RR_TU|1"]]
+      RR_TU_0 = params[["RR_TU|0"]]
+    }
+    
+    
     # Check if the correct sensitivity parameters are specified.
     if(is.null(RR_UY_S1) | is.null(RR_TU_1 ) | is.null(RR_TU_0))
       stop("When the subpopulation is of interest, RR_UY_S1, RR_TU_1, and RR_TU_0 cannot be equal to NULL." )

@@ -6,6 +6,7 @@
 \usage{
 SVbound(
   whichEst,
+  sens = NULL,
   pY1_T1_S1,
   pY1_T0_S1,
   pT1_S1 = NULL,
@@ -28,6 +29,12 @@ population: \code{"RR_tot"}, (2) Risk difference in the total population:
 \code{"RD_tot"}, (3) Relative risk in the subpopulation: \code{"RR_sub"}, (4) Risk
 difference in the subpopulation: \code{"RD_sub"}.}
 
+\item{sens}{Possible method to input sensitivity parameters. \code{sens} can
+be the output from sensitivityparametersM(), a data.frame with columns
+'parameter' and 'value', or a name list with correct names (e.g.
+\code{"RR_UY_T1"},  \code{"RR_UY_T0"}, etc.). If not supplied, parameters can be
+entered manually as specified below.}
+
 \item{pY1_T1_S1}{Input value. The probability P(Y=1|T=1,I_S=1). Must be
 between 0 and 1.}
 
@@ -46,32 +53,41 @@ difference in the subpopulation. If a value is given to \code{pT1_S1} and
 \code{pT0_S1}, the alternative bound is used. If they are set to \code{NULL},
 the original SV bound will be used.}
 
-\item{RR_UY_T1}{Input value. The sensitivity parameter RR_UY|T=1. Must be
-greater than or equal to 1. Used in the bounds for the total population.}
+\item{RR_UY_T1}{Possible method to input sensitivity parameter.
+The sensitivity parameter RR_UY|T=1. Must be greater than or equal to 1.
+Used in the bounds for the total population.}
 
-\item{RR_UY_T0}{Input value. The sensitivity parameter RR_UY|T=0. Must be
-greater than or equal to 1. Used in the bounds for the total population.}
+\item{RR_UY_T0}{Possible method to input sensitivity parameter.
+The sensitivity parameter RR_UY|T=0. Must be greater than or equal to 1.
+Used in the bounds for the total population.}
 
-\item{RR_SU_11}{Input value. The sensitivity parameter RR_SU|11. Must be
-greater than or equal to 1. Used in the bounds for the total population.}
+\item{RR_SU_11}{Possible method to input sensitivity parameter.
+The sensitivity parameter RR_SU|11. Must be greater than or equal to 1.
+Used in the bounds for the total population.}
 
-\item{RR_SU_00}{Input value. The sensitivity parameter RR_SU|00. Must be
-greater than or equal to 1. Used in the bounds for the total population.}
+\item{RR_SU_00}{Possible method to input sensitivity parameter.
+The sensitivity parameter RR_SU|00. Must be greater than or equal to 1.
+Used in the bounds for the total population.}
 
-\item{RR_SU_10}{Input value. The sensitivity parameter RR_SU|10. Must be
-greater than or equal to 1. Used in the bounds for the total population.}
+\item{RR_SU_10}{Possible method to input sensitivity parameter.
+The sensitivity parameter RR_SU|10. Must be greater than or equal to 1.
+Used in the bounds for the total population.}
 
-\item{RR_SU_01}{Input value. The sensitivity parameter RR_SU|01. Must be
-greater than or equal to 1. Used in the bounds for the total population.}
+\item{RR_SU_01}{Possible method to input sensitivity parameter.
+The sensitivity parameter RR_SU|01. Must be greater than or equal to 1.
+Used in the bounds for the total population.}
 
-\item{RR_UY_S1}{Input value. The sensitivity parameter RR_UY|S=1. Must be
-greater than or equal to 1. Used in the bounds for the subpopulation.}
+\item{RR_UY_S1}{Possible method to input sensitivity parameter.
+The sensitivity parameter RR_UY|S=1. Must be greater than or equal to 1.
+Used in the bounds for the subpopulation.}
 
-\item{RR_TU_1}{Input value. The sensitivity parameter RR_TU|1. Must be
-greater than or equal to 1. Used in the bounds for the subpopulation.}
+\item{RR_TU_1}{Possible method to input sensitivity parameter.
+The sensitivity parameter RR_TU|1. Must be greater than or equal to 1.
+Used in the bounds for the subpopulation.}
 
-\item{RR_TU_0}{Input value. The sensitivity parameter RR_TU|0. Must be
-greater than or equal to 1. Used in the bounds for the subpopulation.}
+\item{RR_TU_0}{Possible method to input sensitivity parameter.
+The sensitivity parameter RR_TU|0. Must be greater than or equal to 1.
+Used in the bounds for the subpopulation.}
 }
 \value{
 A list containing the Smith and VanderWeele lower and upper bounds.
