@@ -1,4 +1,4 @@
-#' Smith and VanderWeele bound
+#' Sharp bound
 #'
 #' `sharpbound()` returns a list with the sharp bound. All sensitivity parameters for
 #' the population of interest must be set to numbers, and the rest can be left
