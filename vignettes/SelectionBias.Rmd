@@ -42,22 +42,22 @@ both by data and a previous example [@de2018association;@smith2019bounding].
 parameters for the SV and GAF bounds for an assumed model following the
 M-structure in Figure 1. 
 * `SVbound()`: a function that calculates the SV lower and upper bound for the 
-relative risk or risk difference in either the total or subpopulation for 
+risk ratio or risk difference in either the total or subpopulation for 
 sensitivity parameters given by the user, or calculated from
 `sensitivityparametersM()`.
 * `sharpbound()`: a function that calculates the sharp lower and upper bound for
-the relative risk or risk difference in either the total or subpopulation for 
+the risk ratio or risk difference in either the total or subpopulation for 
 sensitivity parameters given by the user, or calculated from
 `sensitivityparametersM()`.
 * `AFbound()`: a function that calculates the AF lower and upper bounds for the
-relative risk or risk difference in either the total or subpopulation for a
+risk ratio or risk difference in either the total or subpopulation for a
 dataset or probabilities from the data.
 * `GAFbound()`: a function that calculates the GAF lower and upper bounds for
-the relative risk or risk difference in either the total or subpopulation for a
+the risk ratio or risk difference in either the total or subpopulation for a
 dataset or probabilities from the data and sensitivity parameters either given
 by the user, or calculated from `sensitivityparametersM()`.
 * `CAFbound()`: a function that calculates the CAF lower and upper bounds for
-the relative risk or risk difference in either the total or subpopulation for a
+the risk ratio or risk difference in either the total or subpopulation for a
 dataset or probabilities from the data and sensitivity parameters.
 * `SVboundsharp()`: a function that evaluates if the SV bound for the
 subpopulation is sharp, inconclusive or not sharp.
@@ -248,7 +248,7 @@ $P(Y=1|T=0,I_S=1)$. The output is the sensitivity parameters for the chosen
 bound and, for the SV bound, an indicator stating if the bias is negative and 
 the coding for the treatment has been reversed.
 
-In the zika example, the estimand of interest is the relative risk in the
+In the zika example, the estimand of interest is the risk ratio in the
 total population, `whichEst = "RR_tot"`, the DGP is found in Table 1, logistic
 models are used in the DGP and the probabilities are found in Table 4. For the
 SV bound, the output is $RR_{UY|T=1}=1.94$, $RR_{UY|T=0}=2.71$, 
@@ -291,7 +291,7 @@ SVbound(whichEst = "RR_tot",
         RR_SU_10 = 2.00,
         RR_SU_01 = 1.80)
 ```
-As before in the zika example, the causal estimand is the relative risk in the
+As before in the zika example, the causal estimand is the risk ratio in the
 total population, `whichEst = "RR_tot"`. The sensitivity parameters are
 $RR_{UY|T=1}=1.94$, $RR_{UY|T=0}=2.71$, $RR_{SU|11}=1.56$, $RR_{SU|00}=1.71$,
 $RR_{SU|10}=2.00$, and $RR_{SU|01}=1.80$, calculated above in 
@@ -360,7 +360,7 @@ sharpbound(whichEst = "RR_tot",
         RR_SU_10 = 2.00,
         RR_SU_01 = 1.80)
 ```
-As before in the zika example, the causal estimand is the relative risk in the
+As before in the zika example, the causal estimand is the risk ratio in the
 total population, `whichEst = "RR_tot"`. The observed probabilities come from
 the dataset, and the sensitivity parameters are $RR_{UY|T=1}=1.94$, 
 $RR_{UY|T=0}=2.71$, $RR_{SU|11}=1.56$, $RR_{SU|00}=1.71$,
@@ -369,27 +369,30 @@ $RR_{SU|10}=2.00$, and $RR_{SU|01}=1.80$, calculated above in
 higher sharp bound equal to 78.93.
 
 
-## `SVboundsharp()`
+## `checksharpSVbound()`
 
-The sharpness of an SV bound can be evaluated using `SVboundsharp()` 
-[@zetterstrom2023Rpackage]. However, it is only bounds for the relative risk in 
-the subpopulation that can be sharp. The first argument, `BF_U`, is the value of 
-$BF_U$ which can be calculated using `sensitivityparametersM`. The second 
-argument, `pY1_T0_S1`, is the probability $P(Y=1|T=0,I_S=1)$. The output is a 
-string stating whether the SV bound is sharp or inconclusive. The code and 
-output are:
+The sharpness of the SV bound can be evaluated using `checksharpSVbound()` 
+[@zetterstrom2025investigations]. The first argument is 
+`whichEst`, indicating the causal estimand of interest (`"RR_tot"`, `"RR_sub"`
+or `"RD_sub"`). Note that the SV bound for the risk difference in the total
+population is not sharp. The second argument is `sens`, which is either output 
+from `sensitivityparametersM()`, a named list or a data frame with
+column names parameter and value, which includes the bounding factors ($BF$).
+This input is optional as the bounding factors can also be specified 
+directly in the function with the argument below. The third argument is `BF`, 
+the bounding factors $BF_{00}$ and $BF{10}$ for the total population, and $BF_0$
+and $BF_1$ for the subpopulation. The fourth argument is `pY1`, the probabilities
+$P(Y=1|T=0,I_S=1)$ and $P(Y=1|T=1,I_S=1)$. The output is two 
+strings stating whether the lower and upper SV bound are sharp or not. Note that 
+the SV bound for the risk ratio in the total population and risk difference in
+the subpopulation can only be arbitrarily sharp, see 
+[@zetterstrom2025investigations] for more details. The code and output are:
 ```{r eval = TRUE}
-SVboundsharp(BF_U = 1.56,
-             pY1_T0_S1 = 0.27)
+checksharpSVbound(whichEst = "RR_tot",
+        sens = senspar,
+        pY1 = c(0.286, 0.004))
 ```
-We are actually interested in bounds for the relative risk in the total 
-population in the zika example but to demonstrate the function we check if the 
-bound for the relative risk in the subpopulation is sharp. Thus, $BF_U=1.56$ 
-and $P(Y=1|T=0,I_S=1)=0.27$ (calculated from `sensitivityparametersM()` and the
-`zika_learner`). Note that if the causal estimand is underestimated, the 
-recoding of the treatment has to be done manually. In this setting, the SV bound 
-is sharp. As before, the bias is negative, and we have reversed the coding of 
-the treatment.
+Here, both the lower and upper SV bounds are arbitrarily sharp.
 
 
 ## `AFbound()`
