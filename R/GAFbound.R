@@ -73,7 +73,8 @@
 #'  Vval = V,  Uval = U, Tcoef = Tr, Ycoef = Y, Scoef = S, Mmodel = "L",
 #'  pY1_T1_S1 = probT1, pY1_T0_S1 = probT0)
 #'  
-#' GAFbound(whichEst = "RR_sub", sens = senspar, pY1_T1_S1 = probT1, pY1_T0_S1 = probT0)
+#' GAFbound(whichEst = "RR_sub", sens = senspar, outcome = c(probT1, probT0),
+#'  treatment = c(0.01, 0.99))
 #'
 #' @references Zetterstrom, Stina. "Bounds for selection bias using outcome
 #'  probabilities" Epidemiologic Methods 13, no. 1 (2024): 20230033
