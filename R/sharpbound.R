@@ -79,7 +79,7 @@
 #' sharpbound(whichEst = "RD_sub", pY1_T1_S1 = 0.05, pY1_T0_S1 = 0.01,
 #'  pT1_S1 = 0.2, pT0_S1 = 0.1, RR_UY_S1 = 2.71, RR_TU_1 = 1.91, RR_TU_0 = 2.33)
 #'  
-# Example specifying the sensitivity parameters from sensitivityparametersM().
+#' # Example specifying the sensitivity parameters from sensitivityparametersM().
 #' # Relative risk in the subpopulation. DGP from the zika example.
 #' V = matrix(c(1, 0, 0.85, 0.15), ncol = 2)
 #' U = matrix(c(1, 0, 0.5, 0.5), ncol = 2)
