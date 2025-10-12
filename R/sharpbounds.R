@@ -73,11 +73,27 @@
 #'
 #' # Example for relative risk in the subpopulation.
 #' sharpbound(whichEst = "RR_sub", pY1_T1_S1 = 0.05, pY1_T0_S1 = 0.01,
-#'  pT1_S1 = 0.2, pT0_S1 = 0.1, RR_UY_S1 = 2.71, RR_TU_1 = 2.33, RR_TU_0 = 2.33)
+#'  pT1_S1 = 0.2, pT0_S1 = 0.1, RR_UY_S1 = 2.71, RR_TU_1 = 1.91, RR_TU_0 = 2.33)
 #'
 #' # Example for risk difference in the subpopulation.
 #' sharpbound(whichEst = "RD_sub", pY1_T1_S1 = 0.05, pY1_T0_S1 = 0.01,
-#'  pT1_S1 = 0.2, pT0_S1 = 0.1, RR_UY_S1 = 2.71, RR_TU_1 = 2.33, RR_TU_0 = 2.33)
+#'  pT1_S1 = 0.2, pT0_S1 = 0.1, RR_UY_S1 = 2.71, RR_TU_1 = 1.91, RR_TU_0 = 2.33)
+#'  
+# Example specifying the sensitivity parameters from sensitivityparametersM().
+#' # Relative risk in the subpopulation. DGP from the zika example.
+#' V = matrix(c(1, 0, 0.85, 0.15), ncol = 2)
+#' U = matrix(c(1, 0, 0.5, 0.5), ncol = 2)
+#' Tr = c(-6.2, 1.75)
+#' Y = c(-5.2, 5.0, -1.0)
+#' S = matrix(c(1.2, 2.2, 0.0, 0.5, 2.0, -2.75, -4.0, 0.0), ncol = 4)
+#' probT1 = 0.286
+#' probT0 = 0.004
+#' senspar = sensitivityparametersM(whichEst = "RR_sub", whichBound = "sharp",
+#'  Vval = V,  Uval = U, Tcoef = Tr, Ycoef = Y, Scoef = S, Mmodel = "L",
+#'  pY1_T1_S1 = probT1, pY1_T0_S1 = probT0)
+#'  
+#' sharpbound(whichEst = "RR_sub", sens = senspar, pY1_T1_S1 = probT1, 
+#'  pY1_T0_S1 = probT0, pT1_S1 = 0.99, pT0_S1 = 0.01)
 #'  
 #'
 #' @references  Zetterstrom S, Sjölander A, Waernbaum I. "Investigations of sharp bounds 

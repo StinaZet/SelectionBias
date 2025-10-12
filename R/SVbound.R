@@ -61,27 +61,47 @@
 #' @export
 #'
 #' @examples
-#' # Example for relative risk in the total population.
+#' # Example specifying the sensitivity parameters manually. Relative risk in
+#' # the total population.
 #' SVbound(whichEst = "RR_tot", pY1_T1_S1 = 0.05, pY1_T0_S1 = 0.01,
 #'  RR_UY_T1 = 2, RR_UY_T0 = 2, RR_SU_11 = 1.7, RR_SU_00 = 1.5,
 #'  RR_SU_10 = 1.7, RR_SU_01 = 1.5)
-#'
-#' # Example for risk difference in the total population.
+#'  
+#' # Example specifying the sensitivity parameters manually. Risk difference in
+#' # the total population.
 #' SVbound(whichEst = "RD_tot", pY1_T1_S1 = 0.05, pY1_T0_S1 = 0.01,
 #'  RR_UY_T1 = 2, RR_UY_T0 = 2, RR_SU_11 = 1.7, RR_SU_00 = 1.5,
 #'  RR_SU_10 = 1.7, RR_SU_01 = 1.5)
 #'
-#' # Example for relative risk in the subpopulation.
+#' # Example specifying the sensitivity parameters manually. Relative risk in
+#' # the subpopulation. 
 #' SVbound(whichEst = "RR_sub", pY1_T1_S1 = 0.05, pY1_T0_S1 = 0.01,
-#'  RR_UY_S1 = 2.71, RR_TU_1 = 2.33, RR_TU_0 = 2.33)
+#'  RR_UY_S1 = 2.71, RR_TU_1 = 1.91, RR_TU_0 = 2.33)
 #'
-#' # Example for risk difference in the subpopulation.
+#' # Example specifying the sensitivity parameters manually. Risk difference in
+#' # the subpopulation.
 #' SVbound(whichEst = "RD_sub", pY1_T1_S1 = 0.05, pY1_T0_S1 = 0.01,
-#'  RR_UY_S1 = 2.71, RR_TU_1 = 2.33, RR_TU_0 = 2.33)
+#'  RR_UY_S1 = 2.71, RR_TU_1 = 1.91, RR_TU_0 = 2.33)
 #'  
-#' # Example for risk difference in the subpopulation with the alternative bound.
+#' # Example specifying the sensitivity parameters manually. 
+#' # Risk difference in the subpopulation with the alternative bound.
 #' SVbound(whichEst = "RD_sub", pY1_T1_S1 = 0.05, pY1_T0_S1 = 0.01, pT1_S1 = 0.6,
-#' pT0_S1 = 0.3, RR_UY_S1 = 2.71, RR_TU_1 = 2.33, RR_TU_0 = 2.33)
+#' pT0_S1 = 0.3, RR_UY_S1 = 2.71, RR_TU_1 = 1.91, RR_TU_0 = 2.33)
+#' 
+#' # Example specifying the sensitivity parameters from sensitivityparametersM().
+#' # Relative risk in the subpopulation. DGP from the zika example.
+#' V = matrix(c(1, 0, 0.85, 0.15), ncol = 2)
+#' U = matrix(c(1, 0, 0.5, 0.5), ncol = 2)
+#' Tr = c(-6.2, 1.75)
+#' Y = c(-5.2, 5.0, -1.0)
+#' S = matrix(c(1.2, 2.2, 0.0, 0.5, 2.0, -2.75, -4.0, 0.0), ncol = 4)
+#' probT1 = 0.286
+#' probT0 = 0.004
+#' senspar = sensitivityparametersM(whichEst = "RR_sub", whichBound = "SV", Vval = V,
+#'  Uval = U, Tcoef = Tr, Ycoef = Y, Scoef = S, Mmodel = "L",
+#'  pY1_T1_S1 = probT1, pY1_T0_S1 = probT0)
+#'  
+#' SVbound(whichEst = "RR_sub", sens = senspar, pY1_T1_S1 = probT1, pY1_T0_S1 = probT0)
 #'
 #' @references  Smith, Louisa H., and Tyler J. VanderWeele. "Bounding bias due
 #'   to selection." Epidemiology (Cambridge, Mass.) 30.4 (2019): 509.
