@@ -17,6 +17,10 @@ output from \code{sensitivityparametersM()}.}
 A string stating if the SV bound is sharp or inconclusive.
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#deprecated}{\figure{lifecycle-deprecated.svg}{options: alt='[Deprecated]'}}}{\strong{[Deprecated]}}
+\code{SVboundsharp()} has been deprecated and is replaced by
+\code{checksharpSVbound()}.
+
 \code{SVboundsharp()} returns a string that indicates if the SV bound is sharp or
 if it's inconclusive. If the bias is negative, the recoding of the treatment
 has to be done manually.

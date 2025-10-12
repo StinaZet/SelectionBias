@@ -19,8 +19,8 @@
 
 * Upper SV bounds have been introduced for all causal estimands
 
-* An alternative SV bound for the causal risk difference
+* An alternative SV bound for the causal risk difference in the subpopulation
 
-* sharpbounds() is added to calculate sharp bounds
+* sharpbounds() is added to calculate sharp bounds for all estimands
 
-* SVboundsharp() is updated and can check sharpness for all SV bounds
+* SVboundsharp() will be deprecated and is replaced by checksharpSVbound() which can check sharpness for all SV bounds

@@ -5,9 +5,9 @@
 #' for an assumed model.
 #'
 #' @param whichEst Input string. Defining the causal estimand of interest.
-#'   Available options are as follows. (1) Relative risk in the total
+#'   Available options are as follows. (1) Risk ratio in the total
 #'   population: `"RR_tot"`, (2) Risk difference in the total population:
-#'   `"RD_tot"`, (3) Relative risk in the subpopulation: `"RR_sub"`, (4) Risk
+#'   `"RD_tot"`, (3) Risk ratio in the subpopulation: `"RR_sub"`, (4) Risk
 #'   difference in the subpopulation: `"RD_sub"`.
 #' @param whichBound Input string. Defining the bound of interest.
 #'   Available options are as follows. (1) SV bound: `"SV"`, (2) sharp bound:

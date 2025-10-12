@@ -5,9 +5,9 @@
 #' `sensitivityparametersM()`.
 #'
 #' @param whichEst Input string. Defining the causal estimand of interest.
-#'   Available options are as follows. (1) Relative risk in the total
+#'   Available options are as follows. (1) Risk ratio in the total
 #'   population: `"RR_tot"`, (2) Risk difference in the total population:
-#'   `"RD_tot"`, (3) Relative risk in the subpopulation: `"RR_sub"`, (4) Risk
+#'   `"RD_tot"`, (3) Risk ratio in the subpopulation: `"RR_sub"`, (4) Risk
 #'   difference in the subpopulation: `"RD_sub"`.
 #' @param sens Possible method to input sensitivity parameters. `sens` can 
 #'   be the output from sensitivityparametersM(), a data.frame with columns 
@@ -61,7 +61,7 @@
 #'  selection = sel)
 #'  
 # Example specifying the sensitivity parameters from sensitivityparametersM().
-#' # Relative risk in the subpopulation. DGP from the zika example.
+#' # Risk ratio in the subpopulation. DGP from the zika example.
 #' V = matrix(c(1, 0, 0.85, 0.15), ncol = 2)
 #' U = matrix(c(1, 0, 0.5, 0.5), ncol = 2)
 #' Tr = c(-6.2, 1.75)
