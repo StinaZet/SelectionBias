@@ -209,7 +209,7 @@ sensitivityparametersM <- function(whichEst, whichBound, Vval, Uval, Tcoef, Ycoe
       heading = c("BF_11", "BF_00", "BF_10", "BF_01", "RR_UY|T=1", "RR_UY|T=0", "RR_SU|11", "RR_SU|00", "RR_SU_10", "RR_SU_01")
       values = c(SVbound[1], SVbound[2], SVbound[3], SVbound[4], SVbound[5], SVbound[6], SVbound[7], SVbound[8], SVbound[9], SVbound[10])
     }else if(whichEst == "RD_tot"){
-      heading = c("BF_11", "BF_00", "BF_10", "BF_01", "RR_UY|T=1", "RR_UY|T=0", "RR_SU|11", "RR_SU|00", "RR_SU_10", "RR_SU_01",
+      heading = c("BF_11", "BF_00", "BF_10", "BF_01", "RR_UY|T=1", "RR_UY|T=0", "RR_SU|11", "RR_SU|00", "RR_SU|10", "RR_SU|01",
                   "P(Y=1|T=1,I_S=1)", "P(Y=1|T=0,I_S=1)")
       values = c(SVbound[1], SVbound[2], SVbound[3], SVbound[4], SVbound[5], SVbound[6],
                     SVbound[7], SVbound[8], SVbound[9], SVbound[10],SVbound[11], SVbound[12])

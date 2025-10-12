@@ -45,6 +45,10 @@ M-structure in Figure 1.
 relative risk or risk difference in either the total or subpopulation for 
 sensitivity parameters given by the user, or calculated from
 `sensitivityparametersM()`.
+* `sharpbound()`: a function that calculates the sharp lower and upper bound for
+the relative risk or risk difference in either the total or subpopulation for 
+sensitivity parameters given by the user, or calculated from
+`sensitivityparametersM()`.
 * `AFbound()`: a function that calculates the AF lower and upper bounds for the
 relative risk or risk difference in either the total or subpopulation for a
 dataset or probabilities from the data.
@@ -59,7 +63,7 @@ dataset or probabilities from the data and sensitivity parameters.
 subpopulation is sharp, inconclusive or not sharp.
 
 For the formulas of the bounds as well as the theory behind them, we refer to
-the original papers [@smith2019bounding;@zetterstrom2022selection;@zetterstrom2023Rpackage;@zetterstrom2024].
+the original papers [@smith2019bounding;@zetterstrom2022selection;@zetterstrom2023Rpackage;@zetterstrom2024;zetterstrom2025investigations].
 
 ![Figure 1. The generalized M-structure.](Figures/genM.png){width=30%}
 
@@ -187,12 +191,7 @@ The sensitivity parameters for the SV and GAF bounds are calculated for the
 generalized M-structure, illustrated in Figure 1. The sensitivity parameters are 
 only calculated for an assumed model structure, since they depend on the 
 unobserved variable, *U*. However, the observed probabilities of the outcome, 
-$P(Y=1|T=t,I_S=1)$, $t=0,1$, are inputs as they are used to check if the causal 
-estimand for the assumed DGP is greater or smaller than the observational 
-estimand since the SV bound only is defined when the causal estimand is smaller 
-than the observational estimand. If not, the treatment variable must be recoded. 
-This is not an issue for the GAF bound since both a lower and upper bound is 
-available. The code and the output are:
+$P(Y=1|T=t,I_S=1)$, $t=0,1$, are inputs. The code and the output are:
 ```{r eval = TRUE}
 # SV bound
 sensitivityparametersM(whichEst = "RR_tot",
@@ -225,25 +224,25 @@ sensitivityparametersM(whichEst = "RR_tot",
 The first argument is `whichEst`, where the user inputs the causal estimand of
 interest. It must be one of the four `"RR_tot"`, `"RD_tot"`, `"RR_sub"` or 
 `"RD_sub"`. The second argument is `whichBound`, where the user inputs the bound
-they want to use, either `"SV"` or `"GAF"`. Third, the argument `Vval` takes the
-matrix for *V* as input. The first column contains the values that *V* can take,
-and the second column contains the corresponding probabilities. In this example,
-*V* is binary, so the first two elements in the matrix are 1 and 0. However, any
-discrete *V* can be used. An approximation of a continuous *V* can be used, if
-it is discretized. The fourth argument is `Uval`, which takes the matrix for *U*
-as input. The matrix *U* has a similar structure as *V*. The fifth argument is
-`Tcoef`, containing the coefficients used in the model for *T*. The first entry
-in `Tcoef` is the intercept of the model, and the second the slope for *V*. The
-sixth argument is `Ycoef`, containing the coefficient vector for the outcome
-model, where the first entry is the intercept, the second the slope coefficient
-for *T* and third is the slope coefficient for *U*. The seventh argument is
-`Scoef`. `Scoef` is the coefficient matrix for the selection variables. The
-number of rows is equal to the number of selection variables, and the number of
-columns is equal to four. The columns represent the intercept, and slope
-coefficients for *V*, *U* and *T*, respectively. A summary of the code notation
-is seen in the last column of Table 3. The eighth argument is `Mmodel`, which
-indicates whether the models in the M-structure are probit (`Mmodel = "P"`) or
-logit (`Mmodel = "L"`). The ninth and tenth arguments are `pY1_T1_S1` and
+they want to use, either `"SV"`, `"sharp"`, or `"GAF"`. Third, the argument `Vval`
+takes the matrix for *V* as input. The first column contains the values that *V* 
+can take, and the second column contains the corresponding probabilities. In 
+this example, *V* is binary, so the first two elements in the matrix are 1 and 0.
+However, any discrete *V* can be used. An approximation of a continuous *V* can 
+be used, if it is discretized. The fourth argument is `Uval`, which takes the 
+matrix for *U* as input. The matrix *U* has a similar structure as *V*. The 
+fifth argument is `Tcoef`, containing the coefficients used in the model for *T*. 
+The first entry in `Tcoef` is the intercept of the model, and the second the 
+slope for *V*. The sixth argument is `Ycoef`, containing the coefficient vector 
+for the outcome model, where the first entry is the intercept, the second the 
+slope coefficient for *T* and third is the slope coefficient for *U*. The seventh 
+argument is `Scoef`. `Scoef` is the coefficient matrix for the selection 
+variables. The number of rows is equal to the number of selection variables, and 
+the number of columns is equal to four. The columns represent the intercept, and 
+slope coefficients for *V*, *U* and *T*, respectively. A summary of the code 
+notation is seen in the last column of Table 3. The eighth argument is `Mmodel`, 
+which indicates whether the models in the M-structure are probit (`Mmodel = "P"`) 
+or logit (`Mmodel = "L"`). The ninth and tenth arguments are `pY1_T1_S1` and
 `pY1_T0_S1`. They are the observed probabilities $P(Y=1|T=1,I_S=1)$ and
 $P(Y=1|T=0,I_S=1)$. The output is the sensitivity parameters for the chosen 
 bound and, for the SV bound, an indicator stating if the bias is negative and 
@@ -252,23 +251,31 @@ the coding for the treatment has been reversed.
 In the zika example, the estimand of interest is the relative risk in the
 total population, `whichEst = "RR_tot"`, the DGP is found in Table 1, logistic
 models are used in the DGP and the probabilities are found in Table 4. For the
-SV bound, the output is $RR_{UY|T=1}=2.71$, $RR_{UY|T=0}=1.94$, 
-$RR_{SU|T=1}=1.80$, and $RR_{SU|T=0}=2.00$, which gives $BF_1=1.39$ and 
-$BF_0=1.32$, and the treatment coding is reversed. For the GAF bound, the output
-is $M_T=0.4502$ and $m_T=0.002$.
+SV bound, the output is $RR_{UY|T=1}=1.94$, $RR_{UY|T=0}=2.71$, 
+$RR_{SU|11}=1.56$, $RR_{SU|00}=1.71$, $RR_{SU|10}=2.00$, and $RR_{SU|01}=1.80$, 
+which gives $BF_{11}=1.21$ and $BF_{00}=1.35$, $BF_{10}=1.32$, and
+$BF_{01}=1.39$. For the GAF bound, the output is $M_T=0.4502$ and $m_T=0.002$.
 
 ## `SVbound()`
 
 The SV bound can be calculated using the function `SVbound()`. The first
 argument is `whichEst`, indicating the causal estimand of interest (`"RR_tot"`,
-`"RD_tot"`, `"RR_sub"` or `"RD_sub"`). The second and third arguments are the
-observed conditional probabilities $P(Y=1|T=1,I_S=1)$ and $P(Y=1|T=0,I_S=1)$, 
-which are needed to calculate bounds for the causal estimands and not the 
-selection bias itself. The subsequent arguments are the sensitivity parameters
-provided by the user. The default value for all sensitivity parameters are
-`NULL`, and the user must then specify numeric values on the sensitivity
-parameters that are necessary for the bound for the chosen estimand. The 
-sensitivity parameters can either be calculated using the function
+`"RD_tot"`, `"RR_sub"` or `"RD_sub"`). The second argument is `sens`, which is 
+either output from `sensitivityparametersM()`, a named list or a data frame with
+column names parameter and value, which includes the sensitivity parameters.
+This input is optional as the sensitivity parameters can also be specified 
+directly in the function with the below arguments. The third and fourth arguments
+are the observed conditional probabilities $P(Y=1|T=1,I_S=1)$ and 
+$P(Y=1|T=0,I_S=1)$, which are needed to calculate bounds for the causal 
+estimands and not the selection bias itself. The optional fifth and sixth 
+arguments are the treatment probabilities $P(T=1|I_S=1)$ and $P(T=0|I_S=1)$. 
+These are only needed for the alternative bound for the causal risk difference 
+in the subpopulation. If they are not included, the original SV bound in the
+risk difference is calcualted. The subsequent arguments are the 
+sensitivity parameters provided by the user. The default value for all 
+sensitivity parameters are `NULL`, and the user must then specify numeric values
+on the sensitivity parameters that are necessary for the bound for the chosen 
+estimand. The sensitivity parameters can either be calculated using the function
 `sensitivityparametersM()`, or found elsewhere. For sensitivity parameters found
 elsewhere, `SVbound()` is not restricted to the generalized M-structure. 
 However, the necessary assumptions for the SV bound must still be fulfilled
@@ -289,7 +296,77 @@ total population, `whichEst = "RR_tot"`. The sensitivity parameters are
 $RR_{UY|T=1}=1.94$, $RR_{UY|T=0}=2.71$, $RR_{SU|11}=1.56$, $RR_{SU|00}=1.71$,
 $RR_{SU|10}=2.00$, and $RR_{SU|01}=1.80$, calculated above in 
 `sensitivityparametersM()`, which gives a lower SV bound equal to 43.59 and a 
-higher SV bound equal to 131.14.
+higher SV bound equal to 131.14. Alternatively, the output from the function
+`sensitivityparametersM()` can be used directly as input which gives the code:
+```{r eval = TRUE}
+senspar = sensitivityparametersM(whichEst = "RR_tot",
+                   whichBound = "SV",
+                   Vval = matrix(c(1, 0, 0.85, 0.15), ncol = 2),
+                   Uval = matrix(c(1, 0, 0.5, 0.5), ncol = 2),
+                   Tcoef = c(-6.2, 1.75),
+                   Ycoef = c(-5.2, 5.0, -1.0),
+                   Scoef = matrix(c(1.2, 2.2, 0.0, 0.5,
+                                    2.0, -2.75, -4.0, 0.0),
+                                  ncol = 4),
+                   Mmodel = "L",
+                   pY1_T1_S1 = 0.286,
+                   pY1_T0_S1 = 0.004)
+
+
+SVbound(whichEst = "RR_tot",
+        sens = senspar,
+        pY1_T1_S1 = 0.286,
+        pY1_T0_S1 = 0.004)
+```
+
+
+## `sharpbound()`
+
+The sharp bound can be calculated using the function `sharpbound()`. The input
+arguments are very similar to that of `SVbound()`. The first argument is 
+`whichEst`, indicating the causal estimand of interest (`"RR_tot"`,
+`"RD_tot"`, `"RR_sub"` or `"RD_sub"`). The second argument is `sens`, which is 
+either output from `sensitivityparametersM()`, a named list or a data frame with
+column names parameter and value, which includes the sensitivity parameters.
+This input is optional as the sensitivity parameters can also be specified 
+directly in the function with the below arguments. The third and fourth arguments
+are the observed conditional probabilities $P(Y=1|T=1,I_S=1)$ and 
+$P(Y=1|T=0,I_S=1)$, which are needed to calculate bounds for the causal 
+estimands and not the selection bias itself. The fifth and sixth 
+arguments are the treatment probabilities $P(T=1|I_S=1)$ and $P(T=0|I_S=1)$. 
+These are only needed for the bounds for the causal estimands in the 
+subpopulation. The seventh and eigth arguments are the probabilities 
+$P(I_S=1|T=1)$ and $P(I_S=1|T=0)$ which are needed for the bounds for the causal 
+estimands in the total population. If they are unknown, they can be set to 0
+for more conervative bounds. The subsequent arguments are the 
+sensitivity parameters provided by the user. The default value for all 
+sensitivity parameters are `NULL`, and the user must then specify numeric values
+on the sensitivity parameters that are necessary for the bound for the chosen 
+estimand. The sensitivity parameters can either be calculated using the function
+`sensitivityparametersM()`, or found elsewhere. For sensitivity parameters found
+elsewhere, `SVbound()` is not restricted to the generalized M-structure. 
+However, the necessary assumptions for the SV bound must still be fulfilled
+[@smith2019bounding]. The output is the SV bound. The code and output are:
+```{r eval = TRUE}
+sharpbound(whichEst = "RR_tot",
+        pY1_T1_S1 = 0.286,
+        pY1_T0_S1 = 0.004,
+        pS1_T1 = 0.11,
+        pS1_T0 = 0.58,
+        RR_UY_T1 = 1.94,
+        RR_UY_T0 = 2.71,
+        RR_SU_11 = 1.56,
+        RR_SU_00 = 1.71,
+        RR_SU_10 = 2.00,
+        RR_SU_01 = 1.80)
+```
+As before in the zika example, the causal estimand is the relative risk in the
+total population, `whichEst = "RR_tot"`. The observed probabilities come from
+the dataset, and the sensitivity parameters are $RR_{UY|T=1}=1.94$, 
+$RR_{UY|T=0}=2.71$, $RR_{SU|11}=1.56$, $RR_{SU|00}=1.71$,
+$RR_{SU|10}=2.00$, and $RR_{SU|01}=1.80$, calculated above in 
+`sensitivityparametersM()`, which gives a lower sharp bound equal to 73.88 and a 
+higher sharp bound equal to 78.93.
 
 
 ## `SVboundsharp()`
