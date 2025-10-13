@@ -1,4 +1,4 @@
-# SelectionBias (development version)
+# SelectionBias 2.1.0
 
 # SelectionBias 2.0.0
 
