@@ -217,14 +217,27 @@ examples comes from rounding errors.
 ## Sharp example
 
 The sharpness of the SV bound in the subpopulation can be assessed in
-the function `SVboundsharp()`. The input is $`BF_U`$ and
+the function `checksharpSVbound()`. The input is $`BF_U`$ and
 $`P(Y=1|T=0,I_S=1)`$. Below is an example where the input is the output
 from previous functions:
 
 ``` r
-# library(SelectionBias)
-SVboundsharp(BF_U = 1.56, pY1_T0_S1 = 0.27)
-#> [1] "SV bound is sharp."
+V = matrix(c(1, 0, 0.85, 0.15), ncol = 2)
+U = matrix(c(1, 0, 0.5, 0.5), ncol = 2)
+Tr = c(-6.2, 1.75)
+Y = c(-5.2, 5.0, -1.0)
+S = matrix(c(1.2, 2.2, 0.0, 0.5, 2.0, -2.75, -4.0, 0.0), ncol = 4)
+probT1 = 0.286
+probT0 = 0.004
+senspar = sensitivityparametersM(whichEst = "RR_sub", whichBound = "SV",
+  Vval = V,  Uval = U, Tcoef = Tr, Ycoef = Y, Scoef = S, Mmodel = "L",
+  pY1_T1_S1 = probT1, pY1_T0_S1 = probT0)
+checksharpSVbound(whichEst = "RR_sub", sens = senspar, pY1 = c(probT1, probT0))
+#> [[1]]
+#> [1] "The lower SV bound for the risk ratio in the subpopulation is sharp."
+#> 
+#> [[2]]
+#> [1] "The upper SV bound for the risk ratio in the subpopulation is sharp."
 ```
 
 The output states if the bound is sharp, or if it is inconclusive. Note

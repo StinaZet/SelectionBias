@@ -45,7 +45,7 @@ Y = c(-5.2, 5.0, -1.0)
 S = matrix(c(1.2, 2.2, 0.0, 0.5, 2.0, -2.75, -4.0, 0.0), ncol = 4)
 probT1 = 0.286
 probT0 = 0.004
-senspar = sensitivityparametersM(whichEst = "RR_tot", whichBound = "sharp",
+senspar = sensitivityparametersM(whichEst = "RR_tot", whichBound = "SV",
  Vval = V,  Uval = U, Tcoef = Tr, Ycoef = Y, Scoef = S, Mmodel = "L",
  pY1_T1_S1 = probT1, pY1_T0_S1 = probT0)
  

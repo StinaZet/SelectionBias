@@ -399,7 +399,7 @@ This input is optional as the bounding factors can also be specified
 directly in the function with the argument below. The third argument is `BF`, 
 the bounding factors $BF_{00}$ and $BF{10}$ for the total population, and $BF_0$
 and $BF_1$ for the subpopulation. The fourth argument is `pY1`, the probabilities
-$P(Y=1|T=0,I_S=1)$ and $P(Y=1|T=1,I_S=1)$. Note that the order of the bounding 
+$P(Y=1|T=1,I_S=1)$ and $P(Y=1|T=0,I_S=1)$. Note that the order of the bounding 
 factors and probabilities matter. The output is two strings stating whether the 
 lower and upper SV bound are sharp or not. Note that the SV bound for the risk 
 ratio in the total population and risk difference in the subpopulation can only 
