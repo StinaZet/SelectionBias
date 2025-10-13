@@ -24,9 +24,9 @@ SVbound(
 }
 \arguments{
 \item{whichEst}{Input string. Defining the causal estimand of interest.
-Available options are as follows. (1) Relative risk in the total
+Available options are as follows. (1) Risk ratio in the total
 population: \code{"RR_tot"}, (2) Risk difference in the total population:
-\code{"RD_tot"}, (3) Relative risk in the subpopulation: \code{"RR_sub"}, (4) Risk
+\code{"RD_tot"}, (3) Risk ratio in the subpopulation: \code{"RR_sub"}, (4) Risk
 difference in the subpopulation: \code{"RD_sub"}.}
 
 \item{sens}{Possible method to input sensitivity parameters. \code{sens} can
@@ -99,7 +99,7 @@ as \code{NULL}. The sensitivity parameters can be inserted directly or as output
 from \code{sensitivityparametersM()}.
 }
 \examples{
-# Example specifying the sensitivity parameters manually. Relative risk in
+# Example specifying the sensitivity parameters manually. Risk ratio in
 # the total population.
 SVbound(whichEst = "RR_tot", pY1_T1_S1 = 0.05, pY1_T0_S1 = 0.01,
  RR_UY_T1 = 2, RR_UY_T0 = 2, RR_SU_11 = 1.7, RR_SU_00 = 1.5,
@@ -111,7 +111,7 @@ SVbound(whichEst = "RD_tot", pY1_T1_S1 = 0.05, pY1_T0_S1 = 0.01,
  RR_UY_T1 = 2, RR_UY_T0 = 2, RR_SU_11 = 1.7, RR_SU_00 = 1.5,
  RR_SU_10 = 2.1, RR_SU_01 = 2.3)
 
-# Example specifying the sensitivity parameters manually. Relative risk in
+# Example specifying the sensitivity parameters manually. Risk ratio in
 # the subpopulation. 
 SVbound(whichEst = "RR_sub", pY1_T1_S1 = 0.05, pY1_T0_S1 = 0.01,
  RR_UY_S1 = 2.71, RR_TU_1 = 1.91, RR_TU_0 = 2.33)
@@ -127,7 +127,7 @@ SVbound(whichEst = "RD_sub", pY1_T1_S1 = 0.05, pY1_T0_S1 = 0.01, pT1_S1 = 0.6,
 pT0_S1 = 0.3, RR_UY_S1 = 2.71, RR_TU_1 = 1.91, RR_TU_0 = 2.33)
 
 # Example specifying the sensitivity parameters from sensitivityparametersM().
-# Relative risk in the subpopulation. DGP from the zika example.
+# Risk ratio in the subpopulation. DGP from the zika example.
 V = matrix(c(1, 0, 0.85, 0.15), ncol = 2)
 U = matrix(c(1, 0, 0.5, 0.5), ncol = 2)
 Tr = c(-6.2, 1.75)

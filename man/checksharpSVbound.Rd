@@ -8,8 +8,8 @@ checksharpSVbound(whichEst, sens = NULL, BF = NULL, pY1)
 }
 \arguments{
 \item{whichEst}{Input string. Defining the causal estimand of interest.
-Available options are as follows. (1) Relative risk in the total
-population: \code{"RR_tot"}, (2) Relative risk in the subpopulation:
+Available options are as follows. (1) Risk ratio in the total
+population: \code{"RR_tot"}, (2) Risk ratio in the subpopulation:
 \code{"RR_sub"}, (3) Risk difference in the subpopulation: \code{"RD_sub"}. Note that
 the SV bound for the risk difference in the total population is not sharp.}
 
@@ -37,7 +37,7 @@ A string stating if the SV bound is sharp or not.
 checksharpSVbound(whichEst = "RR_sub", BF = c(1.56, 2), pY1 = c(0.33, 0.1))
 
 # Example specifying the bounding factors from sensitivityparametersM().
-# Relative risk in the total population. DGP from the zika example.
+# Risk ratio in the total population. DGP from the zika example.
 V = matrix(c(1, 0, 0.85, 0.15), ncol = 2)
 U = matrix(c(1, 0, 0.5, 0.5), ncol = 2)
 Tr = c(-6.2, 1.75)

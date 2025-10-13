@@ -19,9 +19,9 @@ sensitivityparametersM(
 }
 \arguments{
 \item{whichEst}{Input string. Defining the causal estimand of interest.
-Available options are as follows. (1) Relative risk in the total
+Available options are as follows. (1) Risk ratio in the total
 population: \code{"RR_tot"}, (2) Risk difference in the total population:
-\code{"RD_tot"}, (3) Relative risk in the subpopulation: \code{"RR_sub"}, (4) Risk
+\code{"RD_tot"}, (3) Risk ratio in the subpopulation: \code{"RR_sub"}, (4) Risk
 difference in the subpopulation: \code{"RD_sub"}.}
 
 \item{whichBound}{Input string. Defining the bound of interest.
