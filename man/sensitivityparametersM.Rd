@@ -19,13 +19,14 @@ sensitivityparametersM(
 }
 \arguments{
 \item{whichEst}{Input string. Defining the causal estimand of interest.
-Available options are as follows. (1) Relative risk in the total
-population: "RR_tot", (2) Risk difference in the total population:
-"RD_tot", (3) Relative risk in the subpopulation: "RR_sub", (4) Risk
-difference in the subpopulation: "RD_sub".}
+Available options are as follows. (1) Risk ratio in the total
+population: \code{"RR_tot"}, (2) Risk difference in the total population:
+\code{"RD_tot"}, (3) Risk ratio in the subpopulation: \code{"RR_sub"}, (4) Risk
+difference in the subpopulation: \code{"RD_sub"}.}
 
 \item{whichBound}{Input string. Defining the bound of interest.
-Available options are as follows. (1) SV bound: "SV", (2) GAF bound: "GAF".}
+Available options are as follows. (1) SV bound: \code{"SV"}, (2) sharp bound:
+\code{"sharp"}, and (3) GAF bound: \code{"GAF"}.}
 
 \item{Vval}{Input matrix. The first column is the values of the categories of
 V. The second column is the probabilities of the categories of V. If V is
@@ -53,7 +54,7 @@ the models for the selection variables. The fourth column is the slopes for
 T in the models for the selection variables.}
 
 \item{Mmodel}{Input string. Defining the models for the variables in the M
-structure. If "P", the probit model is used. If "L", the logit model is}
+structure. If \code{"P"}, the probit model is used. If \code{"L"}, the logit model is}
 
 \item{pY1_T1_S1}{Input scalar. The observed probability P(Y=1|T=1,I_S=1).}
 
@@ -61,8 +62,7 @@ structure. If "P", the probit model is used. If "L", the logit model is}
 used.}
 }
 \value{
-A list containing the sensitivity parameters and, for the SV bound,
-an indicator if the treatment has been reversed.
+A list containing the sensitivity parameters.
 }
 \description{
 \code{sensitivityparametersM()} returns a list with the sensitivity parameters
@@ -71,7 +71,7 @@ for an assumed model.
 }
 \examples{
 
-# Examples with no selection bias.
+# Example with no selection bias.
 V = matrix(c(1, 0, 0.1, 0.9), ncol = 2)
 U = matrix(c(1, 0, 0.1, 0.9), ncol = 2)
 Tr = c(0, 1)
@@ -88,7 +88,7 @@ sensitivityparametersM(whichEst = "RR_tot", whichBound = "GAF", Vval = V,
  pY1_T1_S1 = probT1, pY1_T0_S1 = probT0)
 
 
-# Examples with selection bias. DGP from the zika example.
+# Example with selection bias. DGP from the zika example.
 V = matrix(c(1, 0, 0.85, 0.15), ncol = 2)
 U = matrix(c(1, 0, 0.5, 0.5), ncol = 2)
 Tr = c(-6.2, 1.75)
@@ -109,6 +109,10 @@ sensitivityparametersM(whichEst = "RR_sub", whichBound = "GAF", Vval = V,
 \references{
 Smith, Louisa H., and Tyler J. VanderWeele. "Bounding bias due
 to selection." Epidemiology (Cambridge, Mass.) 30.4 (2019): 509.
+
+Zetterstrom S, Sjölander A, Waernbaum I. "Investigations of sharp bounds
+for causal effects under selection bias." Statistical Methods in Medical
+Research. 2025.
 
 Zetterstrom, Stina and Waernbaum, Ingeborg. "Selection bias and multiple
 inclusion criteria in observational studies" Epidemiologic Methods 11, no.

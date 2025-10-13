@@ -1,3 +1,5 @@
+# SelectionBias (development version)
+
 # SelectionBias 2.0.0
 
 * SVboundparametersM() will be deprecated and is replaced by sensitivityparametersM()
@@ -9,3 +11,16 @@
 * CAFbound() is added to calculate the CAF bounds
 
 * AFbound() is updated according to new theoretical results
+
+
+# SelectionBias 2.1.0
+
+* SVboundparametersM() have been removed
+
+* Upper SV bounds have been introduced for all causal estimands
+
+* An alternative SV bound for the causal risk difference in the subpopulation
+
+* sharpbounds() is added to calculate sharp bounds for all estimands
+
+* SVboundsharp() will be deprecated and is replaced by checksharpSVbound() which can check sharpness for all SV bounds

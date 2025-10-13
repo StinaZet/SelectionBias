@@ -1,5 +1,10 @@
 #' Check if the Smith and VanderWeele bound in the subpopulation is sharp
 #'
+#' @description
+#' `r lifecycle::badge("deprecated")`
+#' `SVboundsharp()` has been deprecated and is replaced by
+#' `checksharpSVbound()`.
+#'
 #' `SVboundsharp()` returns a string that indicates if the SV bound is sharp or
 #' if it's inconclusive. If the bias is negative, the recoding of the treatment
 #' has to be done manually.
