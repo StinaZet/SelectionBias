@@ -4,6 +4,7 @@
 # SelectionBias
 
 <!-- badges: start -->
+
 <!-- badges: end -->
 
 The goal of SelectionBias is to calculate different bounds for the
@@ -20,11 +21,11 @@ calculated for a dataset/probabilities from data.
 ## Installation
 
 You can install the development version of SelectionBias from Github
-(<https://github.com/stizet/SelectionBias>) with:
+(<https://github.com/StinaZet/SelectionBias>) with:
 
 ``` r
 # install.packages("devtools") 
-# devtools::install_github("stizet/SelectionBias")
+# devtools::install_github("StinaZet/SelectionBias")
 ```
 
 ## Bound examples
@@ -66,27 +67,50 @@ S = matrix(c(1.2, 2.2, 0, 0.5, 2, -2.75, -4, 0), ncol = 4)
 sensitivityparametersM(whichEst = "RR_sub", whichBound = "SV", Vval = V,
                        Uval = U, Tcoef = Tr, Ycoef = Y, Scoef = S, Mmodel = "L",
                        pY1_T1_S1 = 0.286, pY1_T0_S1 = 0.004)
-#>      [,1]                [,2]  
-#> [1,] "BF_U"              1.5625
-#> [2,] "RR_UY|S=1"         2.7089
-#> [3,] "RR_TU|S=1"         2.3293
-#> [4,] "Reverse treatment" TRUE
+#> $parameter
+#> [1] "BF_1"      "BF_0"      "RR_UY|S=1" "RR_TU|1"   "RR_TU|0"  
+#> 
+#> $value
+#> [1] 1.4284 1.5625 2.7089 1.9064 2.3293
+#> 
+#> attr(,"class")
+#> [1] "sensparams"
+#> attr(,"row.names")
+#> [1] 1 2 3 4 5
+
+# Sharp bound.
+sensitivityparametersM(whichEst = "RR_sub", whichBound = "sharp", Vval = V,
+                       Uval = U, Tcoef = Tr, Ycoef = Y, Scoef = S, Mmodel = "L",
+                       pY1_T1_S1 = 0.286, pY1_T0_S1 = 0.004)
+#> $parameter
+#> [1] "BF_1"      "BF_0"      "RR_UY|S=1" "RR_TU|1"   "RR_TU|0"  
+#> 
+#> $value
+#> [1] 1.4284 1.5625 2.7089 1.9064 2.3293
+#> 
+#> attr(,"class")
+#> [1] "sensparams"
+#> attr(,"row.names")
+#> [1] 1 2 3 4 5
 
 # GAF bound.
 sensitivityparametersM(whichEst = "RR_sub", whichBound = "GAF", Vval = V,
                        Uval = U, Tcoef = Tr, Ycoef = Y, Scoef = S, Mmodel = "L",
                        pY1_T1_S1 = 0.286, pY1_T0_S1 = 0.004)
-#>      [,1]  [,2]  
-#> [1,] "m_S" 0.002 
-#> [2,] "M_S" 0.4502
+#> $parameter
+#> [1] "m_S" "M_S"
+#> 
+#> $value
+#> [1] 0.0020 0.4502
+#> 
+#> attr(,"class")
+#> [1] "sensparams"
+#> attr(,"row.names")
+#> [1] 1 2
 ```
 
-The output for the SV bound is the sensitivity parameters and an
-indicator that states if the treatment was recoded, i.e. that the bias
-in the original coding was negative. (See original article for details.)
-The output for the GAF bound is the sensitivity parameters. No recoding
-of the treatment is necessary since both an upper and a lower GAF bound
-is defined.
+The output for the is the sensitivity parameters for the respective
+bound.
 
 The SV bound is calculated in `SVbound()` where the user input is the
 sensitivity parameters. These can either be found for the extended
@@ -97,15 +121,34 @@ is an example where the input is the output from
 ``` r
 # library(SelectionBias)
 SVbound(whichEst = "RR_sub", pY1_T1_S1 = 0.004, pY1_T0_S1 = 0.286,
-        RR_UY_S1 = 2.71, RR_TU_S1 = 2.33)
-#>      [,1]       [,2]
-#> [1,] "SV bound" 0.01
+        RR_UY_S1 = 2.71, RR_TU_1 = 1.91, RR_TU_0 = 2.33)
+#>      [,1]             [,2]
+#> [1,] "SV lower bound" 0.01
+#> [2,] "SV upper bound" 0.02
 ```
 
-The output is the SV bound. Here, the treatment has been recoded as
-indicated by `sensitivityparametersM()`. Note that the eventual recoding
-of the treatment has to be done manually, as discussed in the
-corresponding article.
+The output is the lower and upper SV bound. The upper SV bound was
+presented in Zetterstrom, Sjölander and Waernbaum (2025).
+
+The sharp bound is calculated in `sharpbound()` where the user input is
+the sensitivity parameters and some observed probabilities. The
+sensitivity parameters can either be found for the extended M-structure
+in `sensitivityparametersM()`, or from another source. Below is an
+example where the input is the output from `sensitivityparametersM()`
+above:
+
+``` r
+# library(SelectionBias)
+sharpbound(whichEst = "RR_sub", pY1_T1_S1 = 0.004, pY1_T0_S1 = 0.286,
+           pT1_S1 = 0.01, pT0_S1 = 0.99,
+           RR_UY_S1 = 2.71, RR_TU_1 = 1.91, RR_TU_0 = 2.33)
+#>      [,1]                [,2]
+#> [1,] "Sharp lower bound" 0.01
+#> [2,] "Sharp upper bound" 0.02
+```
+
+The output is the lower and upper sharp bound, presented in Zetterstrom,
+Sjölander and Waernbaum (2025).
 
 The GAF bounds are calculated in `GAFbound()` where the user input is
 the sensitivity parameters and either a dataset or probabilities from
@@ -126,9 +169,7 @@ GAFbound(whichEst = "RR_sub", M = 0.4502, m = 0.002,
 #> [2,] "GAF upper bound" 117.45
 ```
 
-The output is the GAF lower and upper bounds. Note that the treatment
-does not need to be recoded since there is both a lower and upper bound.
-Please have this in mind when comparing the bounds to the SV bound.
+The output is the GAF lower and upper bounds.
 
 The CAF bounds are calculated in `CAFbound()` where the user input is
 the sensitivity parameters and either a dataset or probabilities from
@@ -148,9 +189,7 @@ CAFbound(whichEst = "RR_sub", M = 0.5, m = 0.001, outcome = c(0.286, 0.004),
 #> [2,] "CAF upper bound" 125.08
 ```
 
-The output is the CAF lower and upper bounds. Note that the treatment
-does not need to be recoded since there is both a lower and upper bound.
-Please have this in mind when comparing the bounds to the SV bound.
+The output is the CAF lower and upper bounds.
 
 The AF bound is calculated in `AFbound()` where the user input is either
 a dataset or probabilities from the data. If interest lies in the total
@@ -173,15 +212,13 @@ AFbound(whichEst = "RR_sub", outcome = c(0.286, 0.004),
 ```
 
 The output is the AF lower and upper bounds. The difference in these two
-examples comes from rounding errors. Note that the treatment does not
-need to be recoded since there is both a lower and upper bound. Please
-have this in mind when comparing the bounds to the SV bound.
+examples comes from rounding errors.
 
 ## Sharp example
 
 The sharpness of the SV bound in the subpopulation can be assessed in
-the function `SVboundsharp()`. The input is $BF_U$ and
-$P(Y=1|T=0,I_S=1)$. Below is an example where the input is the output
+the function `SVboundsharp()`. The input is $`BF_U`$ and
+$`P(Y=1|T=0,I_S=1)`$. Below is an example where the input is the output
 from previous functions:
 
 ``` r
