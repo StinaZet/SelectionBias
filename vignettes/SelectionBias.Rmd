@@ -60,8 +60,7 @@ by the user, or calculated from `sensitivityparametersM()`.
 * `CAFbound()`: a function that calculates the CAF lower and upper bounds for
 the risk ratio or risk difference in either the total or subpopulation for a
 dataset or probabilities from the data and sensitivity parameters.
-* `checksharpSVbound()`: a function that evaluates if the SV bound for the is 
-sharp or not.
+* `checksharpSVbound()`: a function that evaluates if the SV bound is sharp.
 
 For the formulas of the bounds as well as the theory behind them, we refer to
 the original papers [@smith2019bounding;@zetterstrom2022selection;@zetterstrom2023Rpackage;@zetterstrom2024;zetterstrom2025investigations].
@@ -257,10 +256,10 @@ The first entry in `Tcoef` is the intercept of the model, and the second the
 slope for *V*. The sixth argument is `Ycoef`, containing the coefficient vector 
 for the outcome model, where the first entry is the intercept, the second the 
 slope coefficient for *T* and third is the slope coefficient for *U*. The seventh 
-argument is `Scoef`. `Scoef` is the coefficient matrix for the selection 
-variables. The number of rows is equal to the number of selection variables, and 
-the number of columns is equal to four. The columns represent the intercept, and 
-slope coefficients for *V*, *U* and *T*, respectively. A summary of the code 
+argument is `Scoef`, the coefficient matrix for the selection variables. The 
+number of rows is equal to the number of selection variables, and the number of 
+columns is equal to four. The columns represent the intercept, and slope 
+coefficients for *V*, *U* and *T*, respectively. A summary of the code 
 notation is seen in the last column of Table 3. The eighth argument is `Mmodel`, 
 which indicates whether the models in the M-structure are probit (`Mmodel = "P"`) 
 or logit (`Mmodel = "L"`). The ninth and tenth arguments are `pY1_T1_S1` and
@@ -356,7 +355,7 @@ The sensitivity parameters can either be calculated using the function
 `sensitivityparametersM()`, or found elsewhere. For sensitivity parameters found
 elsewhere, `sharpbound()` is not restricted to the generalized M-structure. 
 However, the necessary assumptions for the sharp bound must still be fulfilled
-[@zetterstrom2025investigating]. The output is the sharp bound. The code and 
+[@zetterstrom2025investigations]. The output is the sharp bound. The code and 
 output with the two options to specify the sensitivity parameters are:
 ```{r eval = TRUE}
 sharpbound(whichEst = "RR_tot",
