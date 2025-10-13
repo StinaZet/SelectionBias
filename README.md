@@ -240,6 +240,4 @@ checksharpSVbound(whichEst = "RR_sub", sens = senspar, pY1 = c(probT1, probT0))
 #> [1] "The upper SV bound for the risk ratio in the subpopulation is sharp."
 ```
 
-The output states if the bound is sharp, or if it is inconclusive. Note
-that the eventual recoding of the treatment has to be done manually, as
-discussed in the corresponding article.
+The output states if the lower and upper SV bounds are sharp or not.

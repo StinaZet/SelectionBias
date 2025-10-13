@@ -179,7 +179,5 @@ senspar = sensitivityparametersM(whichEst = "RR_sub", whichBound = "SV",
   pY1_T1_S1 = probT1, pY1_T0_S1 = probT0)
 checksharpSVbound(whichEst = "RR_sub", sens = senspar, pY1 = c(probT1, probT0))
 ```
-The output states if the bound is sharp, or if it is inconclusive. Note that
-the eventual recoding of the treatment has to be done manually, as discussed
-in the corresponding article.
+The output states if the lower and upper SV bounds are sharp or not.
 
