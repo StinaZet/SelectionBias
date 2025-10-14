@@ -1,7 +1,5 @@
 # SelectionBias (development version)
 
-# SelectionBias 
-
 # SelectionBias 2.1.0
 
 * SVboundparametersM() have been removed
